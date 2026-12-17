@@ -3,6 +3,7 @@
  * затем подключаем сцену и контроллер (им нужны готовые секции [data-tree-stage]),
  * в конце — reveal-анимации для всех [data-reveal], включая сгенерированные.
  */
+import { initPlaceholders } from './core/placeholders.js';
 import { renderServices } from './sections/services.js';
 import { initTrail } from './sections/trail.js';
 import { initCases } from './sections/cases.js';
@@ -21,6 +22,7 @@ function boot() {
   renderFaq();
   initCases();
   initQuiz();
+  initPlaceholders();
 
   const treeRoot = document.querySelector('[data-tree-root]');
   if (treeRoot) {

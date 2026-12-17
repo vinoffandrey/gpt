@@ -64,6 +64,9 @@ export function dropLemons(origins, slots, { durationMs = 1250, staggerMs = 90 }
 
   return new Promise((resolve) => {
     const frame = (now) => {
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        landAll(slots); layer.remove(); resolve(); return;
+      }
       const vh = window.innerHeight;
       let alive = 0;
 

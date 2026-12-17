@@ -5,6 +5,7 @@
  */
 import { esc } from '../core/dom.js';
 import { buildLemonSvg } from '../tree/renderers/svgTree.js';
+import { validateContact } from '../core/contactValidation.js';
 
 const STEPS = [
   {
@@ -30,7 +31,7 @@ const STEPS = [
   { id: 'contacts', type: 'contacts', title: 'Куда прислать разбор?' },
 ];
 
-const CONTACT_METHODS = ['Telegram', 'Звонок', 'WhatsApp', 'Email'];
+const CONTACT_METHODS = ['Telegram', 'Звонок'];
 
 /**
  * ЗАГЛУШКА отправки. Здесь подключается реальный бэкенд / CRM / webhook, например:
@@ -39,8 +40,10 @@ const CONTACT_METHODS = ['Telegram', 'Звонок', 'WhatsApp', 'Email'];
  *   if (!r.ok) throw new Error(r.statusText);
  */
 async function submitQuiz(answers) {
-  console.info('[quiz] ответы:', answers);
-  await new Promise((r) => setTimeout(r, 600));
+  // Демо: объект готов для CRM, но никуда не отправляется и не сохраняется.
+  // При подключении API верните { demo: false } после успешного ответа сервера.
+  void answers;
+  return { demo: true };
 }
 
 const optionHtml = (s, answers, opt, i) => {
@@ -96,9 +99,6 @@ function contactsStepHtml(s, c) {
       <p class="field__error" id="err-consent"></p>
     </fieldset>`;
 }
-const PHONE_RE = /^\+?[\d\s()-]{10,18}$/;
-const TG_RE = /^@?[a-zA-Z][a-zA-Z0-9_]{4,31}$/;
-const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export function initQuiz(root = document.querySelector('[data-quiz-root]')) {
   if (!root) return;
@@ -179,18 +179,17 @@ export function initQuiz(root = document.querySelector('[data-quiz-root]')) {
     const s = STEPS[step];
     if (s.type === 'contacts') {
       const c = answers.contacts;
-      const v = c.contact.replace(/\s/g, '');
-      const contactOk = PHONE_RE.test(c.contact) || TG_RE.test(v) || EMAIL_RE.test(v);
+      const contactOk = validateContact(c.contact, c.method);
       const results = [
         setError('name', [box.querySelector('#q-name')], c.name.length < 2 ? 'Как к вам обращаться?' : ''),
         setError('contact', [box.querySelector('#q-contact')], !c.contact
           ? 'Оставьте телефон или ник в Telegram'
-          : contactOk ? '' : 'Проверьте номер (10+ цифр) или ник вида @username'),
+          : contactOk ? '' : c.method === 'Звонок' ? 'Для звонка нужен номер: от 10 до 15 цифр' : 'Укажите телефон (10–15 цифр) или ник вида @username'),
         setError('consent', [box.querySelector('[name="consent"]')], c.consent ? '' : 'Без согласия мы не сможем связаться'),
       ];
       return results.every(Boolean);
     }
-    const inputs = [...box.querySelectorAll(`[name="${s.id}"]`)];
+    const inputs = [...box.querySelectorAll(`[name="${s.id}"], [name="${s.id}-other"]`)];
     const value = answers[s.id];
     const has = Array.isArray(value) ? value.length > 0 : Boolean(value);
     const ok = has || Boolean(s.other && answers.other[s.id]);
@@ -235,8 +234,8 @@ export function initQuiz(root = document.querySelector('[data-quiz-root]')) {
     back.disabled = true;
     status.textContent = 'Отправляем…';
     try {
-      await submitQuiz(structuredClone(answers));
-      done();
+      const result = await submitQuiz(structuredClone(answers));
+      done(result);
     } catch {
       status.textContent = 'Не получилось отправить. Попробуйте ещё раз или напишите нам в Telegram.';
       next.disabled = false;
@@ -244,14 +243,14 @@ export function initQuiz(root = document.querySelector('[data-quiz-root]')) {
     }
   });
 
-  function done() {
+  function done({ demo = true } = {}) {
     fruits.forEach((f) => { f.classList.add('is-ripe'); f.classList.remove('is-current'); });
     grow.style.strokeDashoffset = '0';
     count.textContent = 'Готово';
     form.innerHTML = `
       <div class="quiz__done" tabindex="-1">
-        <p class="quiz__q display">Спасибо, ${esc(answers.contacts.name)}. Смотрим ваше дерево.</p>
-        <p>Изучим сайт и каналы, которые вы отметили, и в течение рабочего дня напишем в ${esc(answers.contacts.method)}: где теряются клиенты и что поправить первым.</p>
+        <p class="quiz__q display">Спасибо, ${esc(answers.contacts.name)}!</p>
+        <p>${demo ? 'Вы прошли демо-квиз. Отправка пока не подключена: ответы остались только в этой вкладке, заявка не отправлена.' : 'Заявка отправлена. Свяжемся с вами выбранным способом, чтобы обсудить задачу.'}</p>
         <a class="link-arrow" href="#cases">Пока можно посмотреть кейсы
           <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h13M13 6l6 6-6 6" /></svg>
         </a>

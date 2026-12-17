@@ -29,7 +29,7 @@
   --fs-h3: clamp(2.5rem, 1rem + 5.4vw, 8rem);
   --fs-lead: clamp(1.125rem, 1rem + .55vw, 1.625rem);
   --fs-body: clamp(1rem, .95rem + .2vw, 1.1875rem);
-  --fs-small: clamp(.8125rem, .78rem + .12vw, .9375rem);
+  --fs-small: clamp(.875rem, .83rem + .12vw, .9375rem);
 
   /* Ритм и поля: сайт во всю ширину, без центрального контейнера */
   --pad-x: clamp(1.25rem, .4rem + 3.6vw, 6rem);

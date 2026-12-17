@@ -17,7 +17,7 @@ export function initHeader() {
     const y = window.scrollY;
     const delta = y - lastY;
     header.classList.toggle('is-scrolled', y > 8);
-    if (Math.abs(delta) > 6 && !isMenuOpen()) {
+    if (Math.abs(delta) > 6 && !isMenuOpen() && !header.contains(document.activeElement)) {
       header.classList.toggle('is-hidden', delta > 0 && y > 160);
       lastY = y;
     }

@@ -35,18 +35,32 @@ export function initStageController(stage, { sections = document.querySelectorAl
     if (dropDone || !dropSection || !ground) return;
     const g = ground.getBoundingClientRect();
     if (g.bottom < 0) { dropDone = true; stage.landLemons(); return; }
-    if (g.top < window.innerHeight * 0.88) { dropDone = true; stage.dropLemons(); }
+    if (g.top < window.innerHeight * 0.88) {
+      dropDone = true;
+      stage.setStage('drop');
+      stage.dropLemons();
+    }
   };
 
-  const io = new IntersectionObserver((entries) => {
+  const onIntersection = (entries) => {
     for (const e of entries) {
       if (e.isIntersecting) visible.add(e.target);
       else visible.delete(e.target);
     }
     activate(pickActive());
-  }, { rootMargin: '-45% 0px -45% 0px', threshold: 0 });
-
-  list.forEach((s) => io.observe(s));
+  };
+  let io;
+  const observe = () => {
+    io?.disconnect();
+    visible.clear();
+    // Процентные rootMargin вычисляются от ширины root, а не высоты.
+    // В пикселях линия чтения корректна и на 320px, и на широком мониторе.
+    const margin = Math.round(window.innerHeight * .45);
+    io = new IntersectionObserver(onIntersection, { rootMargin: `-${margin}px 0px -${margin}px 0px`, threshold: 0 });
+    list.forEach(s => io.observe(s));
+    queueProgress();
+  };
+  observe();
 
   // Прогресс 0..1: сколько активной секции прошло через середину экрана
   function updateProgress() {
@@ -63,12 +77,15 @@ export function initStageController(stage, { sections = document.querySelectorAl
     requestAnimationFrame(updateProgress);
   }
   window.addEventListener('scroll', queueProgress, { passive: true });
+  window.addEventListener('resize', observe);
 
   // Стартовая стадия до первого колбэка, чтобы сцена не была пустой
   stage.setStage(list[0].dataset.treeStage);
+  queueProgress();
 
   return () => {
     io.disconnect();
     window.removeEventListener('scroll', queueProgress);
+    window.removeEventListener('resize', observe);
   };
 }

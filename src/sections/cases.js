@@ -8,6 +8,8 @@ import { cases } from '../data/cases.js';
 import { directions } from '../data/services.js';
 import { esc, ARROW_SVG } from '../core/dom.js';
 
+const scrollBehavior = () => matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth';
+
 const dirLabel = Object.fromEntries(directions.map((d) => [d.id, d.label]));
 
 function card(c, i) {
@@ -65,7 +67,7 @@ export function initCases() {
     });
     empty.hidden = shown > 0;
     track.hidden = shown === 0;
-    track.scrollTo({ left: 0, behavior: 'smooth' });
+    track.scrollTo({ left: 0, behavior: scrollBehavior() });
     updateNav();
   });
 
@@ -73,18 +75,18 @@ export function initCases() {
   const prev = document.querySelector('[data-cases-prev]');
   const next = document.querySelector('[data-cases-next]');
   const step = () => Math.max(280, track.clientWidth * 0.7);
-  prev.addEventListener('click', () => track.scrollBy({ left: -step(), behavior: 'smooth' }));
-  next.addEventListener('click', () => track.scrollBy({ left: step(), behavior: 'smooth' }));
+  prev.addEventListener('click', () => track.scrollBy({ left: -step(), behavior: scrollBehavior() }));
+  next.addEventListener('click', () => track.scrollBy({ left: step(), behavior: scrollBehavior() }));
   track.addEventListener('keydown', (e) => {
     if (e.target !== track) return;
-    if (e.key === 'ArrowRight') { e.preventDefault(); track.scrollBy({ left: step(), behavior: 'smooth' }); }
-    if (e.key === 'ArrowLeft') { e.preventDefault(); track.scrollBy({ left: -step(), behavior: 'smooth' }); }
+    if (e.key === 'ArrowRight') { e.preventDefault(); track.scrollBy({ left: step(), behavior: scrollBehavior() }); }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); track.scrollBy({ left: -step(), behavior: scrollBehavior() }); }
   });
 
   function updateNav() {
     const max = track.scrollWidth - track.clientWidth - 2;
     prev.disabled = track.scrollLeft <= 2;
-    next.disabled = track.scrollLeft >= max;
+    next.disabled = track.hidden || track.scrollLeft >= max;
   }
   track.addEventListener('scroll', () => requestAnimationFrame(updateNav), { passive: true });
   window.addEventListener('resize', updateNav);
@@ -117,6 +119,9 @@ export function initCases() {
     down = false;
     track.classList.remove('is-dragging');
   });
+  const cancelDrag = () => { down = false; moved = false; track.classList.remove('is-dragging'); };
+  window.addEventListener('pointercancel', cancelDrag);
+  window.addEventListener('blur', cancelDrag);
   // После перетаскивания клик по карточке не должен открывать ссылку
   track.addEventListener('click', (e) => {
     if (moved) { e.preventDefault(); moved = false; }

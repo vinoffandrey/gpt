@@ -47,10 +47,21 @@ export class TreeStage {
     this.slots = [...document.querySelectorAll('[data-lemon-slot]')];
     prepareSlots(this.slots);
 
-    reducedMotionQuery.addEventListener?.('change', (e) => {
-      this.reduced = e.matches;
+    const refreshMode = () => {
+      this.reduced = reducedMotionQuery.matches;
       this.root.classList.toggle('is-static', this.reduced);
-    });
+      if (this.config.mode === 'video') {
+        this.renderer.destroy();
+        this.layer.replaceChildren();
+        this.renderer = this.createRenderer();
+        this.renderer.mount(this.layer);
+        if (this.current) this.renderer.setStage(this.current);
+        if (this.dropped && this.current === 'drop') this.renderer.setLemonsHidden(true);
+      }
+    };
+    reducedMotionQuery.addEventListener?.('change', refreshMode);
+    this.mobileQuery = window.matchMedia(`(max-width: ${this.config.video.postersOnlyBelow - 1}px)`);
+    this.mobileQuery.addEventListener?.('change', refreshMode);
   }
 
   createRenderer() {
@@ -69,6 +80,7 @@ export class TreeStage {
     this.current = id;
     this.root.dataset.stage = id;
     this.renderer.setStage(id);
+    this.renderer.setLemonsHidden(this.dropped && id === 'drop');
     this.updateCaption(id);
     this.setProgress(0);
   }

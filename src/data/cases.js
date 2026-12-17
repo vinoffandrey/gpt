@@ -3,8 +3,7 @@
  * Названия, ниши и цифры взяты оттуда; формулировки сокращены.
  *
  * ВНИМАНИЕ:
- *  - Изображения пока подгружаются напрямую с серверов этих сайтов (hotlink).
- *    Перед публикацией скачайте их в /img/cases/ и поменяйте пути в поле image.
+ *  - Превью сохранены локально в /img/cases; imageSource — оригинал.
  *  - Если картинка не загрузится, карточка покажет аккуратную заглушку.
  *  - Кейсов по аутричу на сайтах-источниках нет — фильтр «Аутрич» честно покажет пустое состояние.
  *
@@ -15,10 +14,11 @@ export const cases = [
   {
     title: 'АСМОграф',
     niche: 'IT-продукт, векторный редактор',
-    services: ['perf', 'organic'],
+    services: ['dev', 'perf'],
     metric: { value: '+378%', label: 'конверсий при бюджете на 24% меньше, чем у конкурентов' },
     summary: 'Продано 15 000+ лицензий. По запросам о замене Visio забираем больше 50% трафика.',
-    image: 'https://static.tildacdn.com/tild3233-3533-4130-b536-656436353436/_1.jpg',
+    image: 'img/cases/case-1.jpg',
+    imageSource: 'https://static.tildacdn.com/tild3233-3533-4130-b536-656436353436/_1.jpg',
     url: 'https://ads.it-studio.ru/cases/tpost/7r0hv10a51-vektornii-graficheskii-redaktor',
   },
   {
@@ -27,7 +27,8 @@ export const cases = [
     services: ['perf'],
     metric: { value: '5–7', label: 'заявок в день стабильно, реклама масштабирована на несколько городов' },
     summary: 'Вывели компанию на ровный поток заявок и раскатали рекламу по городам.',
-    image: 'https://www.it-studio.ru/local/templates/landing/images/c12.png',
+    image: 'img/cases/case-2.png',
+    imageSource: 'https://www.it-studio.ru/local/templates/landing/images/c12.png',
     url: 'https://it-studio.ru/portfolio/poverka-schetchikov/',
   },
   {
@@ -36,16 +37,18 @@ export const cases = [
     services: ['perf'],
     metric: { value: '234', label: 'перехода в Telegram-воронку за первый месяц' },
     summary: 'РСЯ сработала лучше всего: CTR 4,8% при отказах 13,3%.',
-    image: 'https://static.tildacdn.com/tild3837-3865-4836-a638-616464396638/_2.jpg',
+    image: 'img/cases/case-3.jpg',
+    imageSource: 'https://static.tildacdn.com/tild3837-3865-4836-a638-616464396638/_2.jpg',
     url: 'https://ads.it-studio.ru/cases/tpost/c1r30f46f1-prodazha-nedvizhimosti-v-kambodzhe',
   },
   {
     title: 'Ювелирный бренд',
     niche: 'Ювелирные украшения, опт и розница',
-    services: ['dev', 'perf'],
+    services: ['dev', 'perf', 'organic'],
     metric: { value: 'ТОП-10', label: 'ювелирных брендов России после обновления сайта и рекламы' },
     summary: 'Обновили сайт и запустили рекламу в нескольких каналах одновременно.',
-    image: 'https://static.tildacdn.com/tild6533-6663-4566-b063-333431316133/_4.jpg',
+    image: 'img/cases/case-4.jpg',
+    imageSource: 'https://static.tildacdn.com/tild6533-6663-4566-b063-333431316133/_4.jpg',
     url: 'https://ads.it-studio.ru/cases/tpost/ils5z8nbl1-roznichnie-i-optovie-prodazhi-yuvelirnih',
   },
   {
@@ -54,7 +57,8 @@ export const cases = [
     services: ['perf', 'dev'],
     metric: { value: '≈20%', label: 'CTR объявлений после разбивки обследований по группам' },
     summary: 'Баннеры с лицензиями, своя семантика, меньше отказов на сайте.',
-    image: 'https://static.tildacdn.com/tild3162-6638-4437-b665-383935323565/_5.jpg',
+    image: 'img/cases/case-5.jpg',
+    imageSource: 'https://static.tildacdn.com/tild3162-6638-4437-b665-383935323565/_5.jpg',
     url: 'https://ads.it-studio.ru/cases/tpost/gopv5rf4l1-meditsinskii-tsentr-mrt-obsledovanii-rab',
   },
   {
@@ -63,7 +67,8 @@ export const cases = [
     services: ['perf'],
     metric: { value: '20', label: 'реальных оптовых заявок из РСЯ за 3 месяца' },
     summary: 'В B2B сработала не только поисковая реклама, но и РСЯ.',
-    image: 'https://static.tildacdn.com/tild3638-6539-4230-b433-633939346235/_3.jpg',
+    image: 'img/cases/case-6.jpg',
+    imageSource: 'https://static.tildacdn.com/tild3638-6539-4230-b433-633939346235/_3.jpg',
     url: 'https://ads.it-studio.ru/cases/tpost/or1xabzze1-optovie-prodazhi-belorusskogo-lna-v-ross',
   },
   {
@@ -72,7 +77,8 @@ export const cases = [
     services: ['dev', 'perf'],
     metric: { value: '1+', label: 'заявка в день с нового сайта — цель клиента выполнена' },
     summary: 'CTR 11% на поиске и 5% в РСЯ при средних по нише 7% и 1,5%.',
-    image: 'https://static.tildacdn.com/tild3365-6164-4131-b539-613134336461/_6.jpg',
+    image: 'img/cases/case-7.jpg',
+    imageSource: 'https://static.tildacdn.com/tild3365-6164-4131-b539-613134336461/_6.jpg',
     url: 'https://ads.it-studio.ru/cases/tpost/se9kuugjg1-optovie-prodazhi-upakovochnih-paketov-zi',
   },
   {
@@ -81,7 +87,8 @@ export const cases = [
     services: ['dev'],
     metric: { value: 'iiko', label: 'приложение синхронизирует меню, заказы и бонусы' },
     summary: 'Мобильное приложение с бесплатной доставкой и интеграцией с кассой ресторана.',
-    image: 'https://www.it-studio.ru/local/templates/landing/images/c6.png',
+    image: 'img/cases/case-8.png',
+    imageSource: 'https://www.it-studio.ru/local/templates/landing/images/c6.png',
     url: 'https://it-studio.ru/portfolio/zapletnyem/',
   },
 ];

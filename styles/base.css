@@ -5,11 +5,14 @@
 *::before,
 *::after { box-sizing: border-box; }
 
+[hidden] { display: none !important; }
+
 html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
   scroll-behavior: smooth;           /* якорные ссылки */
   scroll-padding-top: var(--header-h);
+  overflow-x: clip;
 }
 
 /* Мягкий snap только на тач-устройствах: на десктопе работает сглаживание колеса */
@@ -191,3 +194,16 @@ a { color: inherit; }
   }
   .js [data-reveal] { opacity: 1; transform: none; }
 }
+
+/* Состояния демо-страниц: ссылки остаются настоящими ссылками для будущего контента. */
+.demo-note { color: var(--ink-soft); font-size: .875rem; margin-bottom: 1.5rem; }
+.preview-dialog { max-width: min(38rem, calc(100vw - 2rem)); padding: clamp(1.5rem, 4vw, 3rem); border: 1px solid var(--green-deep); background: var(--cream); color: var(--ink); }
+.preview-dialog::backdrop { background: rgb(24 34 26 / .65); }
+.preview-dialog h2 { font-size: clamp(1.75rem, 4vw, 3rem); margin: 1.5rem 0; overflow-wrap: anywhere; }
+.preview-dialog p { margin-bottom: 1.5rem; }
+.preview-dialog__close { display: block; margin-left: auto; }
+.cases, .blog, .faq, .quiz { min-height: 100svh; }
+.field input, .quiz__panel { min-width: 0; }
+.chip { max-width: 100%; }
+.kicker::before { flex-shrink: 0; }
+@media(max-width: 360px) { .kicker { font-size: .75rem; letter-spacing: .03em; } .hero__title { font-size: 2.65rem; } }

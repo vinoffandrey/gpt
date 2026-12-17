@@ -16,10 +16,11 @@
   <link rel="stylesheet" href="styles/cases.css">
   <link rel="stylesheet" href="styles/quiz.css">
 
-  <script>document.documentElement.classList.add('js');</script>
+  <script>if(location.protocol !== 'file:') document.documentElement.classList.add('js');</script>
   <script type="module" src="src/app.js"></script>
 </head>
 <body>
+  <noscript><p class="demo-note">Для дерева, фильтров и квиза включите JavaScript. Основные разделы доступны ниже.</p></noscript>
   <a class="skip-link" href="#main">К содержанию</a>
 
   <!-- 0. Шапка -->
@@ -204,7 +205,7 @@
       <p class="cases__empty" data-cases-empty hidden>В этом направлении кейсы готовим к публикации. Расскажем на созвоне.</p>
 
       <div class="cases__foot">
-        <a class="btn btn--lemon" href="/cases">Все кейсы</a>
+        <a class="btn btn--lemon" href="https://ads.it-studio.ru/cases" target="_blank" rel="noopener">Все кейсы</a>
         <p class="cases__note">Ленту можно тянуть мышью, листать тачпадом или стрелками.</p>
       </div>
     </section>
@@ -218,6 +219,7 @@
           <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h13M13 6l6 6-6 6" /></svg>
         </a>
       </div>
+      <p class="demo-note">Демо-редакция: примеры тем и дат для будущего блога.</p>
       <div class="blog__grid" data-blog-root></div>
     </section>
 
@@ -236,7 +238,7 @@
       <div class="quiz__intro">
         <p class="kicker" data-reveal>Разбор за 2 минуты</p>
         <h2 class="section-title display" id="quiz-title" data-reveal>Посмотрим, что мешает вашему дереву плодоносить</h2>
-        <p class="section-lead" data-reveal>Пять коротких шагов. В ответ — разбор: где теряются клиенты и с чего начать.</p>
+        <p class="section-lead" data-reveal>Пять коротких шагов, чтобы понять вашу задачу. Демо-версия: ответы пока не отправляются.</p>
       </div>
       <div class="quiz__panel" data-quiz-root></div>
     </section>
@@ -253,17 +255,17 @@
         <h2 class="site-footer__label">Контакты</h2>
         <!-- ЗАМЕНИТЬ: реальные контакты -->
         <ul class="plain-list">
-          <li><a href="tel:+70000000000">+7 (000) 000-00-00</a></li>
-          <li><a href="mailto:hello@example.ru">hello@example.ru</a></li>
+          <li><span>+7 (000) 000-00-00 — заменим</span></li>
+          <li><span>hello@example.ru — заменим</span></li>
           <li>Город, улица, дом, офис</li>
         </ul>
       </div>
       <div>
         <h2 class="site-footer__label">Соцсети</h2>
         <ul class="plain-list">
-          <li><a href="#" rel="noopener">ВКонтакте</a></li>
-          <li><a href="#" rel="noopener">Telegram</a></li>
-          <li><a href="#" rel="noopener">Behance</a></li>
+          <li><a href="#contacts" data-placeholder="Социальная сеть">ВКонтакте</a></li>
+          <li><a href="#contacts" data-placeholder="Социальная сеть">Telegram</a></li>
+          <li><a href="#contacts" data-placeholder="Социальная сеть">Behance</a></li>
         </ul>
       </div>
       <div>
