@@ -1,0 +1,193 @@
+/* ==========================================================================
+   Сцена с деревом. Без рамок и подложек: сливается с фоном страницы.
+   Стадии в SVG включаются накопительными классами .s0….s6 на <svg class="tree">.
+   ========================================================================== */
+.stage {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  height: 100vh;
+  height: 100svh;
+  contain: layout paint;
+}
+
+.stage__layer {
+  position: absolute;
+  inset: calc(var(--header-h) + 2vh) clamp(.5rem, 2vw, 3rem) 3vh 0;
+}
+.stage__layer > svg,
+.stage__layer > img,
+.stage__layer > video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: 50% 100%;
+}
+
+/* Подпись текущей стадии */
+.stage__caption {
+  position: absolute;
+  left: 0;
+  bottom: 3vh;
+  display: flex;
+  gap: .75rem;
+  align-items: baseline;
+  font-size: var(--fs-small);
+  color: var(--ink-soft);
+  transition: opacity .4s var(--ease);
+}
+.stage__caption-num {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  color: var(--green-deep);
+  font-feature-settings: "lnum";
+}
+.stage__caption.is-changing { opacity: 0; }
+
+/* После сбора урожая сцена уступает место блоку кейсов */
+.stage__layer { transition: opacity .9s var(--ease) 0ms; }
+.stage.is-harvested[data-stage="drop"] .stage__layer { opacity: 0; transition-delay: 1100ms; }
+.stage[data-stage="drop"] .stage__caption { opacity: 0; }
+
+/* Видео-режим: два слоя для кроссфейда + постер */
+.stage__video,
+.stage__poster {
+  opacity: 0;
+  transition: opacity var(--crossfade, 260ms) linear;
+}
+.stage__video.is-active,
+.stage__poster.is-visible { opacity: 1; }
+.stage__video { background: transparent; }
+
+/* Планшет и мобильные: полупрозрачный фон справа снизу, не мешает тексту */
+@media (max-width: 1023px) {
+  .grove__stage { overflow: clip; }
+  .stage {
+    top: 42svh;
+    height: 58svh;
+    width: min(62vw, 460px);
+    margin-left: auto;
+    opacity: .3;
+  }
+  .stage__layer { inset: 0 0 1.5vh 0; }
+  .stage__caption { display: none; }
+}
+
+/* ---------- SVG-дерево ---------- */
+.tree { overflow: visible; }
+.tree * { transform-box: view-box; }
+
+.t-sway {
+  transform-origin: 300px 890px; /* основание горшка */
+  animation: tree-sway 4.6s ease-in-out infinite alternate;
+}
+@keyframes tree-sway {
+  from { transform: rotate(-1.5deg); }
+  to   { transform: rotate(1.5deg); }
+}
+
+/* Плавный прогресс внутри стадии: растение чуть подрастает при скролле */
+.t-plant {
+  transform-origin: 300px 740px;
+  transform: scale(calc(.965 + var(--p, 0) * .035));
+  transition: transform .35s linear;
+}
+
+/* Стебель ростка и ствол */
+.t-stem, .t-trunk, .t-branch {
+  fill: none;
+  stroke-linecap: round;
+  stroke-dasharray: 1 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 1.1s var(--ease) var(--d, 0ms), opacity .6s var(--ease) var(--d, 0ms);
+}
+.t-stem   { stroke: #5E7F2E; stroke-width: 6; }
+.t-trunk  { stroke: #5A4A35; stroke-width: 15; }
+.t-branch { stroke: #5A4A35; stroke-width: 7; }
+.t-branch.is-thin { stroke-width: 5; }
+
+.tree.s0 .t-stem  { stroke-dashoffset: .52; }
+.tree.s1 .t-stem  { stroke-dashoffset: 0; }
+.tree.s2 .t-stem  { opacity: 0; --d: 700ms; }
+.tree.s2 .t-trunk { stroke-dashoffset: .44; }
+.tree.s3 .t-trunk { stroke-dashoffset: .17; }
+.tree.s4 .t-trunk { stroke-dashoffset: 0; }
+
+.tree.s2 .t-branch[data-s="2"],
+.tree.s3 .t-branch[data-s="3"],
+.tree.s4 .t-branch[data-s="4"] { stroke-dashoffset: 0; }
+
+/* Листья, цветы, лимоны: растут из точки крепления */
+/* Каждый элемент обёрнут в <g transform="translate(x y) rotate(a)">,
+   поэтому локальная точка 0 0 — это точка крепления к ветке. */
+.t-leaf, .t-flower, .t-lemon {
+  transform-origin: 0 0;
+  opacity: 0;
+  transform: scale(.2);
+  transition:
+    transform .8s var(--ease) var(--d, 0ms),
+    opacity .45s var(--ease) var(--d, 0ms);
+}
+
+.tree.s0 [data-s="0"],
+.tree.s1 [data-s="1"],
+.tree.s2 [data-s="2"],
+.tree.s3 [data-s="3"],
+.tree.s4 [data-s="4"],
+.tree.s5 [data-s="5"] { opacity: 1; transform: none; }
+
+/* Семядоли ростка опадают, когда появляется ствол */
+.tree.s2 .t-seedling { opacity: 0; transform: scale(.4); --d: 300ms; }
+/* К плодам большая часть цветов отцветает */
+.tree.s5 .t-flower:not([data-keep]) { opacity: 0; transform: scale(.5); --d: 0ms; }
+/* После падения лимоны остаются в блоке кейсов */
+.tree.is-dropped .t-lemon { opacity: 0; transition: none; }
+
+/* Лейка и капли: только на стадии полива */
+.t-can {
+  opacity: 0;
+  transform: translate(-24px, -18px) rotate(-8deg);
+  transform-origin: 170px 580px;
+  transition: opacity .5s var(--ease), transform .8s var(--ease);
+}
+.tree[data-stage="watering"] .t-can { opacity: 1; transform: none; }
+.t-drop { opacity: 0; }
+.tree[data-stage="watering"] .t-drop {
+  animation: tree-drop 1.1s var(--ease-in) infinite;
+  animation-delay: var(--d, 0ms);
+}
+@keyframes tree-drop {
+  0%   { opacity: 0; transform: translate(0, 0); }
+  15%  { opacity: 1; }
+  85%  { opacity: 1; }
+  100% { opacity: 0; transform: translate(14px, 122px); }
+}
+
+/* ---------- Падающие лимоны (оверлей поверх страницы) ---------- */
+.lemon-fall {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  pointer-events: none;
+  overflow: hidden;
+}
+.lemon-fall__item {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 56px;
+  height: 56px;
+  will-change: transform;
+}
+.lemon-fall__item svg { width: 100%; height: 100%; }
+
+/* Reduced motion: статичные кадры, без покачивания, капель и переходов */
+@media (prefers-reduced-motion: reduce) {
+  .t-sway { animation: none; }
+  .tree[data-stage="watering"] .t-drop { animation: none; opacity: 1; transform: translate(6px, 50px); }
+  .t-plant { transform: none; }
+}
+.stage.is-static .t-sway { animation: none; }
+.stage.is-static * { transition: none !important; }

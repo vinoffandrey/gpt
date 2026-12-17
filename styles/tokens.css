@@ -1,0 +1,50 @@
+/* ==========================================================================
+   Токены дизайна. Меняйте цвета, шрифты и ритм здесь.
+   ========================================================================== */
+:root {
+  /* Палитра */
+  --cream: #F4EFE6;          /* основной фон */
+  --cream-deep: #EAE2D3;     /* чуть темнее фона: подложки, линии */
+  --paper: #FBF8F2;          /* светлее фона: поля формы */
+  --green-deep: #2E4A2A;     /* глубокий зелёный: акценты, фон кейсов */
+  --green-ink: #22381F;      /* ещё глубже: hover на тёмном */
+  --leaf: #7A9A3E;           /* листовой */
+  --leaf-soft: #A9BF7A;      /* светлый лист на тёмном фоне */
+  --lemon: #F2C94C;          /* лимонный, только точечно */
+  --lemon-deep: #D9A92A;     /* тень лимона, hover кнопки */
+  --clay: #B9774F;           /* горшок */
+  --ink: #18221A;            /* текст: почти чёрный с зеленцой */
+  --ink-soft: #4A5648;       /* вторичный текст (контраст 7:1 на креме) */
+  --line: rgba(24, 34, 26, .16);
+  --line-light: rgba(244, 239, 230, .22);
+  --error: #A33B20;
+
+  /* Шрифты: только системные/локальные, с фолбэками и кириллицей */
+  --font-display: "Literata", "PT Serif", "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Palatino, Georgia, "Times New Roman", serif;
+  --font-text: "Inter", "Segoe UI", "SF Pro Text", -apple-system, system-ui, Roboto, "Helvetica Neue", Arial, sans-serif;
+
+  /* Типографическая шкала */
+  --fs-hero: clamp(3rem, 1.2rem + 7.4vw, 10.5rem);
+  --fs-h2: clamp(2.25rem, 1.1rem + 4.2vw, 6.25rem);
+  --fs-h3: clamp(2.5rem, 1rem + 5.4vw, 8rem);
+  --fs-lead: clamp(1.125rem, 1rem + .55vw, 1.625rem);
+  --fs-body: clamp(1rem, .95rem + .2vw, 1.1875rem);
+  --fs-small: clamp(.8125rem, .78rem + .12vw, .9375rem);
+
+  /* Ритм и поля: сайт во всю ширину, без центрального контейнера */
+  --pad-x: clamp(1.25rem, .4rem + 3.6vw, 6rem);
+  --pad-y: clamp(4rem, 2.5rem + 6vw, 10rem);
+  --gap: clamp(1rem, .6rem + 1.4vw, 2.5rem);
+  --header-h: 60px;
+
+  /* Анимации */
+  --ease: cubic-bezier(.2, .7, .2, 1);
+  --ease-in: cubic-bezier(.55, 0, .8, .3);
+  --t-reveal: 640ms;
+  --shift: 28px;
+
+  /* Скругления: разные для разных ролей — без «везде одинаково» */
+  --r-pill: 999px;
+  --r-card: 4px;
+  --r-media: 2px 40px 2px 2px;
+}

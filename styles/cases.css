@@ -1,0 +1,187 @@
+/* ==========================================================================
+   5. Кейсы: глубокий зелёный фон, светлый текст, лимонные акценты
+   ========================================================================== */
+.cases {
+  position: relative;
+  padding: clamp(1rem, 4vh, 3rem) 0 var(--pad-y);
+  background: var(--green-deep);
+  color: var(--cream);
+}
+.cases .section-title { color: var(--cream); }
+
+.cases__head {
+  position: relative;
+  padding: 0 var(--pad-x);
+  display: grid;
+  gap: 1rem;
+}
+.cases__titles { max-width: 60rem; }
+
+/* «Земля» под заголовком: сюда приземляются лимоны */
+.cases__ground {
+  position: relative;
+  height: clamp(56px, 6vw, 84px);
+  margin-bottom: clamp(1.5rem, 1rem + 2vw, 3rem);
+  border-bottom: 1px solid var(--line-light);
+}
+.lemon-slot {
+  position: absolute;
+  left: var(--x);
+  bottom: 0;
+  width: clamp(30px, 3vw, 46px);
+  aspect-ratio: 48 / 66;
+  transform: translate(-50%, 0) rotate(var(--r));
+  transform-origin: 50% 100%;
+  opacity: 0;
+  transition: opacity .25s linear;
+}
+.lemon-slot svg { width: 100%; height: 100%; }
+.lemon-slot.is-landed { opacity: 1; }
+
+.cases__toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: clamp(1.5rem, 1rem + 2vw, 2.5rem) var(--pad-x);
+}
+.filter { display: flex; flex-wrap: wrap; gap: .5rem; }
+.filter__btn {
+  min-height: 2.75rem;
+  padding: .5rem 1.1rem;
+  border: 1.5px solid var(--line-light);
+  border-radius: var(--r-pill);
+  background: transparent;
+  color: var(--cream);
+  font-weight: 500;
+  transition: background-color .3s var(--ease), border-color .3s var(--ease), color .3s var(--ease);
+}
+.filter__btn:hover { border-color: var(--lemon); }
+.filter__btn[aria-pressed="true"] { background: var(--lemon); border-color: var(--lemon); color: var(--ink); }
+
+.cases__nav { display: flex; gap: .5rem; }
+.round-btn {
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 50%;
+  border: 1.5px solid var(--cream);
+  background: transparent;
+  color: var(--cream);
+  transition: background-color .3s var(--ease), color .3s var(--ease), opacity .3s;
+}
+.round-btn svg { width: 1.2rem; height: 1.2rem; fill: none; stroke: currentColor; stroke-width: 2; }
+.round-btn:hover:not(:disabled) { background: var(--cream); color: var(--green-deep); }
+.round-btn:disabled { opacity: .3; cursor: default; }
+
+/* Лента: нативный горизонтальный скролл + drag мышью */
+.cases__track {
+  display: flex;
+  align-items: flex-start;
+  gap: clamp(1rem, .6rem + 1.4vw, 2.25rem);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x proximity;
+  scroll-padding-inline: var(--pad-x);
+  padding: .5rem var(--pad-x) 1.5rem;
+  scrollbar-width: thin;
+  scrollbar-color: var(--leaf) transparent;
+  cursor: grab;
+}
+.cases__track.is-dragging { cursor: grabbing; scroll-snap-type: none; }
+.cases__track.is-dragging .case { pointer-events: none; }
+.cases__track:focus-visible { outline-offset: -3px; }
+
+.case { flex: none; scroll-snap-align: start; user-select: none; }
+.case--wide { width: clamp(300px, 44vw, 860px); }
+.case--tall { width: clamp(260px, 26vw, 500px); margin-top: clamp(0rem, 4vw, 5rem); }
+.case--base { width: clamp(260px, 32vw, 620px); }
+
+.case__link { display: grid; gap: 1.1rem; text-decoration: none; color: inherit; }
+.case__media {
+  position: relative;
+  overflow: hidden;
+  background: var(--green-ink);
+  border-radius: var(--r-media);
+  aspect-ratio: 16 / 10;
+}
+.case--tall .case__media { aspect-ratio: 4 / 5; }
+.case__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .8s var(--ease);
+}
+.case__link:hover .case__media img { transform: scale(1.04); }
+.case__media-fallback {
+  position: absolute;
+  inset: 0;
+  display: none;
+  place-items: center;
+  font-family: var(--font-display);
+  font-size: clamp(5rem, 10vw, 10rem);
+  color: var(--leaf);
+}
+.case__media.is-broken img { display: none; }
+.case__media.is-broken .case__media-fallback { display: grid; }
+
+.case__body { display: grid; gap: .45rem; }
+.case__metric {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: end;
+  gap: .4rem 1rem;
+  padding-bottom: .9rem;
+  margin-bottom: .3rem;
+  border-bottom: 1px solid var(--line-light);
+}
+.case__value {
+  font-family: var(--font-display);
+  font-size: clamp(2.75rem, 1.8rem + 3.4vw, 5.75rem);
+  line-height: .9;
+  letter-spacing: -.03em;
+  color: var(--lemon);
+}
+.case__label { font-size: var(--fs-small); line-height: 1.35; color: var(--cream); opacity: .85; max-width: 26ch; padding-bottom: .3rem; }
+.case__title { font-family: var(--font-display); font-weight: 500; font-size: clamp(1.35rem, 1.1rem + .9vw, 2rem); line-height: 1.1; }
+.case__niche { font-size: var(--fs-small); color: var(--leaf-soft); }
+.case__summary { font-size: var(--fs-small); opacity: .85; max-width: 52ch; }
+.case__tags { display: flex; flex-wrap: wrap; gap: .35rem; margin-top: .3rem; }
+.case__tags li {
+  padding: .1rem .5rem;
+  border: 1px solid var(--line-light);
+  border-radius: 2px;
+  font-size: .75rem;
+}
+.case__more {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  margin-top: .35rem;
+  font-weight: 600;
+  color: var(--lemon);
+}
+.case__more svg { width: 1rem; height: 1rem; fill: none; stroke: currentColor; stroke-width: 2; transition: transform .3s var(--ease); }
+.case__link:hover .case__more svg { transform: translateX(4px); }
+
+.cases__empty { padding: 2rem var(--pad-x); font-size: var(--fs-lead); color: var(--leaf-soft); }
+
+.cases__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 2rem;
+  padding: clamp(1.5rem, 1rem + 2vw, 3rem) var(--pad-x) 0;
+}
+.cases__note { font-size: var(--fs-small); opacity: .7; }
+
+@media (max-width: 767px) {
+  .case--wide, .case--tall, .case--base { width: min(84vw, 420px); margin-top: 0; }
+  .case--tall .case__media { aspect-ratio: 16 / 10; }
+  .cases__nav { display: none; }
+}
+@media (pointer: coarse) {
+  .cases__track { cursor: auto; }
+}
