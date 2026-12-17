@@ -1,7 +1,7 @@
 /**
  * Квиз из 5 шагов. Прогресс — веточка, на которой с каждым шагом созревает лимон.
  * Валидация без alert: сообщения под полями (aria-describedby + aria-invalid), фокус на первую ошибку.
- * Ответы собираются в объект answers и уходят в submitQuiz() (заглушка).
+ * Ответы собираются в объект answers и уходят в submitQuiz().
  */
 import { esc } from '../core/dom.js';
 import { buildLemonSvg } from '../tree/renderers/svgTree.js';
@@ -33,17 +33,12 @@ const STEPS = [
 
 const CONTACT_METHODS = ['Telegram', 'Звонок'];
 
-/**
- * ЗАГЛУШКА отправки. Здесь подключается реальный бэкенд / CRM / webhook, например:
- *   const r = await fetch('/api/lead', { method: 'POST',
- *     headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(answers) });
- *   if (!r.ok) throw new Error(r.statusText);
- */
 async function submitQuiz(answers) {
-  // Демо: объект готов для CRM, но никуда не отправляется и не сохраняется.
-  // При подключении API верните { demo: false } после успешного ответа сервера.
-  void answers;
-  return { demo: true };
+  const response = await fetch('/api/lead', {
+    method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(answers)
+  });
+  if (!response.ok) throw new Error('Submission failed');
+  return response.json();
 }
 
 const optionHtml = (s, answers, opt, i) => {
@@ -243,14 +238,14 @@ export function initQuiz(root = document.querySelector('[data-quiz-root]')) {
     }
   });
 
-  function done({ demo = true } = {}) {
+  function done() {
     fruits.forEach((f) => { f.classList.add('is-ripe'); f.classList.remove('is-current'); });
     grow.style.strokeDashoffset = '0';
     count.textContent = 'Готово';
     form.innerHTML = `
       <div class="quiz__done" tabindex="-1">
         <p class="quiz__q display">Спасибо, ${esc(answers.contacts.name)}!</p>
-        <p>${demo ? 'Вы прошли демо-квиз. Отправка пока не подключена: ответы остались только в этой вкладке, заявка не отправлена.' : 'Заявка отправлена. Свяжемся с вами выбранным способом, чтобы обсудить задачу.'}</p>
+        <p>Заявка сохранена.</p>
         <a class="link-arrow" href="#cases">Пока можно посмотреть кейсы
           <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h13M13 6l6 6-6 6" /></svg>
         </a>

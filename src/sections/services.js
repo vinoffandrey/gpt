@@ -9,7 +9,7 @@ function chip(item) {
   const hint = item.hint ? `<span class="chip__hint">${esc(item.hint)}</span>` : '';
   return `
     <li>
-      <a class="chip${item.more ? ' chip--more' : ''}" href="/services/${esc(item.slug)}">
+      <a class="chip${item.more ? ' chip--more' : ''}" href="/services/?service=${esc(item.slug)}">
         <span class="chip__label">${esc(item.label)}${hint}</span>
         <span class="chip__arrow">${ARROW_SVG}</span>
       </a>

@@ -9,7 +9,7 @@ export function initPlaceholders() {
     const link = e.target.closest('a');
     if (!link || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
     const path = link.getAttribute('href') || '';
-    if (!/^\/(services|blog)(\/|$)/.test(path) && !link.hasAttribute('data-placeholder')) return;
+    if (!/^\/blog(\/|$)/.test(path) && !link.hasAttribute('data-placeholder')) return;
     e.preventDefault();
     dialog.querySelector('h2').textContent = link.textContent.trim();
     dialog.querySelector('.preview-dialog__text').textContent = path.startsWith('/blog')

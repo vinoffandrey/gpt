@@ -5,7 +5,7 @@ import {fileURLToPath} from 'node:url';
 
 const root=resolve(fileURLToPath(new URL('../',import.meta.url)));
 const archive=resolve(root,'../Версии IT-Studio');
-const ignored=new Set(['_archive','node_modules','AGENTS.md']);
+const ignored=new Set(['_archive','node_modules','Заявки IT-Studio','AGENTS.md']);
 function scan(dir,base=dir) {
   const paths=[];
   for(const entry of readdirSync(dir,{withFileTypes:true})) {

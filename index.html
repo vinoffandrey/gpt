@@ -30,20 +30,20 @@
       <a class="logo" href="#top" aria-label="IT Studio — на главную">
         <svg width="35" height="35" viewBox="0 0 36 36" aria-hidden="true"><path fill="currentColor" d="M1 31 12 5h7L8 31zm11 0L23 5h12l-3 7h-5l-8 19z"/></svg>
         <span class="logo__text">IT Studio</span>
-      </a><a class="phone" href="tel:+78004445217">8 800 444-52-17</a><button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-nav-toggle>
+      </a><a class="phone" href="tel:+78004445217">8 800 444-52-17</a><button class="btn callback" data-request>Связаться</button><button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-nav-toggle>
         <span class="nav-toggle__bars" aria-hidden="true"></span>
         <span class="visually-hidden">Меню</span>
       </button>
 
       <nav class="site-nav" id="site-nav" aria-label="Основная навигация" data-nav>
         <ul class="site-nav__list">
-          <li><a href="#services">Услуги</a></li>
+          <li class="directory"><a href="/services/">Услуги ⌄</a><div class="catalog"></div></li>
           <li><a href="#cases">Кейсы</a></li>
           <li><a href="#blog">Блог</a></li>
           
           <li><a href="#contacts">Контакты</a></li>
         </ul>
-        <a class="btn site-nav__cta" href="mailto:office@it-studio.ru">office@it-studio.ru</a>
+        
       </nav>
     </div>
   </header>
@@ -65,7 +65,7 @@
           </h1>
           <p class="hero__lead" data-reveal>Приводим клиентов из поиска, рекламы и прямых обращений.</p>
           <div class="hero__actions" data-reveal>
-            <a class="btn btn--lemon" href="mailto:office@it-studio.ru">Обсудить проект ↗</a>
+            <button class="btn btn--lemon" data-request>Обсудить проект ↗</button>
             <a class="link-arrow" href="#cases">Смотреть кейсы
               <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h13M13 6l6 6-6 6" /></svg>
             </a>
@@ -83,7 +83,7 @@
         <!-- 3. Услуги: подсекции генерируются из src/data/services.js -->
         <section class="services" id="services" aria-labelledby="services-title">
           <header class="services__intro">
-            <h2 class="section-title display" id="services-title" data-reveal>Услуги</h2>
+            <h2 class="section-title display" id="services-title" data-reveal><a href="/services/">Услуги ↗</a></h2>
             
           </header>
           <div class="services__groups" data-services-root></div>
@@ -141,8 +141,8 @@
     <!-- 6. Блог -->
     <section class="blog" id="blog" aria-labelledby="blog-title">
       <div class="blog__head">
-        <h2 class="section-title display" id="blog-title" data-reveal>Статьи</h2>
-        <a class="link-arrow blog__all" href="/blog" data-reveal>Все статьи
+        <h2 class="section-title display" id="blog-title" data-reveal>Блог</h2>
+        <a class="link-arrow blog__all" href="/blog" data-reveal>Весь блог
           <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h13M13 6l6 6-6 6" /></svg>
         </a>
       </div>
@@ -165,7 +165,7 @@
       <div class="quiz__intro">
         
         <h2 class="section-title display" id="quiz-title" data-reveal>Расскажите о&nbsp;проекте</h2>
-        <p class="section-lead">Демо-форма. Для связи <a href="mailto:office@it-studio.ru">напишите нам</a>.</p>
+        
       </div>
       <div class="quiz__panel" data-quiz-root></div>
     </section>
@@ -175,15 +175,22 @@
   <footer class="site-footer" id="contacts">
     <div class="site-footer__top">
       <a class="display" href="tel:+78004445217">8 800 444-52-17</a>
-      <a class="btn btn--lemon" href="mailto:office@it-studio.ru">office@it-studio.ru ↗</a>
+      <button class="btn btn--lemon" data-request>Обсудить проект ↗</button>
+    </div>
+    <div class="footer-links">
+      <div><strong>IT Studio</strong><span>Иваново, ул. 10 Августа, 18а</span><span>office@it-studio.ru</span></div>
+      <div><a href="/services/">Услуги</a><a href="/#cases">Кейсы</a><a href="/#blog">Блог</a></div>
+      <div><a href="https://t.me/studio37mess_bot">Telegram ↗</a><a href="https://vk.com/itstudioru">ВКонтакте ↗</a><a href="https://www.behance.net/it-studio">Behance ↗</a></div>
     </div>
     <details><summary>Реквизиты</summary>ООО «АйТи-Студио» · ИНН 3702003784 · КПП 370201001<br>153000, Иваново, ул. 10 Августа, д. 18а, офис 9</details>
     <a href="/privacy">Политика обработки персональных данных</a>
     <div class="site-footer__bottom">
       <p>© <span data-year>2026</span> IT Studio</p>
-      <a class="to-top" href="#top">Наверх ↑</a>
+      
     </div>
     
   </footer>
+<a class="up" href="#top" aria-label="Вверх" hidden>↑</a>
+  <script type="module" src="/src/navigation.js"></script>
 </body>
 </html>
