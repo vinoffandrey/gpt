@@ -13,7 +13,7 @@ export const posts = [
   },
   {
     title: 'Сбер Ads: кому стоит тестировать прямо сейчас',
-    tag: 'Перфоманс',
+    tag: 'Перформанс',
     date: '2026-10-28',
     readMin: 6,
     url: '/blog/sber-ads-test',

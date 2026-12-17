@@ -4,7 +4,7 @@
  * Ответы собираются в объект answers и уходят в submitQuiz().
  */
 import { esc } from '../core/dom.js';
-import { buildLemonSvg } from '../tree/renderers/svgTree.js';
+
 import { validateContact } from '../core/contactValidation.js';
 
 const STEPS = [
@@ -105,11 +105,8 @@ export function initQuiz(root = document.querySelector('[data-quiz-root]')) {
 
   root.innerHTML = `
     <div class="quiz__progress" aria-hidden="true">
-      <svg class="quiz__branch" viewBox="0 0 500 40" preserveAspectRatio="none">
-        <path class="quiz__branch-base" d="M4 22 C120 10 260 32 496 16" />
-        <path class="quiz__branch-grow" pathLength="1" d="M4 22 C120 10 260 32 496 16" />
-      </svg>
-      <ol class="quiz__fruits">${STEPS.map(() => `<li class="quiz__fruit">${buildLemonSvg()}</li>`).join('')}</ol>
+
+      <ol class="quiz__fruits">${STEPS.map(() => `<li class="quiz__fruit"></li>`).join('')}</ol>
     </div>
     <p class="quiz__count" aria-live="polite"></p>
     <form class="quiz__form" novalidate>
@@ -128,7 +125,7 @@ export function initQuiz(root = document.querySelector('[data-quiz-root]')) {
   const count = root.querySelector('.quiz__count');
   const status = root.querySelector('.quiz__status');
   const fruits = [...root.querySelectorAll('.quiz__fruit')];
-  const grow = root.querySelector('.quiz__branch-grow');
+
 
   function render(focus = false) {
     const s = STEPS[step];
@@ -136,7 +133,7 @@ export function initQuiz(root = document.querySelector('[data-quiz-root]')) {
     count.textContent = `Шаг ${step + 1} из ${STEPS.length}`;
     back.hidden = step === 0;
     next.textContent = step === STEPS.length - 1 ? 'Получить разбор' : 'Далее';
-    grow.style.strokeDashoffset = String(1 - (step + 1) / STEPS.length);
+
     fruits.forEach((f, i) => {
       f.classList.toggle('is-ripe', i < step);
       f.classList.toggle('is-current', i === step);
@@ -240,7 +237,7 @@ export function initQuiz(root = document.querySelector('[data-quiz-root]')) {
 
   function done() {
     fruits.forEach((f) => { f.classList.add('is-ripe'); f.classList.remove('is-current'); });
-    grow.style.strokeDashoffset = '0';
+
     count.textContent = 'Готово';
     form.innerHTML = `
       <div class="quiz__done" tabindex="-1">

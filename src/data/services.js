@@ -66,7 +66,7 @@ export const services = [
 export const directions = [
   { id: 'all', label: 'Все' },
   { id: 'dev', label: 'Разработка' },
-  { id: 'perf', label: 'Перфоманс' },
+  { id: 'perf', label: 'Перформанс' },
   { id: 'organic', label: 'Органика' },
   { id: 'outreach', label: 'Аутрич' },
 ];

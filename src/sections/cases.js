@@ -12,18 +12,24 @@ const scrollBehavior = () => matchMedia('(prefers-reduced-motion: reduce)').matc
 
 const dirLabel = Object.fromEntries(directions.map((d) => [d.id, d.label]));
 
+function engraving(index) {
+  const lines=Array.from({length:22},(_,j)=>{
+    const angle=(index+1)*13+j*(index%3+2);
+    return '<ellipse cx="92" cy="92" rx="'+(30+j*2.7)+'" ry="'+(11+index*2+j*1.35)+'" transform="rotate('+angle+' 92 92)"/>';
+  });
+  return '<svg viewBox="0 0 184 184" aria-hidden="true">'+lines.join('')+'</svg>';
+}
 function card(c, i) {
   const size = i % 3 === 0 ? 'case--wide' : i % 3 === 1 ? 'case--tall' : 'case--base';
   const tags = c.services.map((s) => `<li>${esc(dirLabel[s] || s)}</li>`).join('');
   return `
-    <article class="case ${size}" data-services="${esc(c.services.join(' '))}">
+    <article class="case ${size}" data-reveal data-services="${esc(c.services.join(' '))}">
       <a class="case__link" href="${esc(c.url)}" target="_blank" rel="noopener" draggable="false">
         <figure class="case__media">
-          <img src="${esc(c.image)}" alt="Превью проекта «${esc(c.title)}»" loading="lazy" decoding="async" draggable="false" referrerpolicy="no-referrer">
-          <span class="case__media-fallback" aria-hidden="true">${esc(c.title.charAt(0))}</span>
+          ${engraving(i)}
+          <figcaption class="case__metric"><span class="case__value">${esc(c.metric.value)}</span><span class="case__label">${esc(c.metric.label)}</span></figcaption>
         </figure>
         <div class="case__body">
-          <p class="case__metric"><span class="case__value">${esc(c.metric.value)}</span><span class="case__label">${esc(c.metric.label)}</span></p>
           <h3 class="case__title">${esc(c.title)}</h3>
           <p class="case__niche">${esc(c.niche)}</p>
           <p class="case__summary">${esc(c.summary)}</p>
@@ -43,12 +49,7 @@ export function initCases() {
   track.innerHTML = cases.map(card).join('');
   track.setAttribute('data-native-scroll', '');
 
-  // Битая картинка → аккуратная заглушка с буквой
-  track.querySelectorAll('.case__media img').forEach((img) => {
-    const fail = () => img.closest('.case__media').classList.add('is-broken');
-    img.addEventListener('error', fail, { once: true });
-    if (img.complete && img.naturalWidth === 0) fail();
-  });
+
 
   /* ---------- фильтр ---------- */
   filterRoot.innerHTML = directions.map((d, i) => `

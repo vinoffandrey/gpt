@@ -63,7 +63,7 @@ export function initStageController(stage, { sections = document.querySelectorAl
   observe();
   for (const section of list) {
     section.querySelector('details')?.addEventListener('toggle', e => {
-      if(e.target.open) activate(section);
+      if(e.target.open && section.getBoundingClientRect().top < innerHeight) activate(section);
     });
   }
 

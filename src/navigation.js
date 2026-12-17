@@ -21,6 +21,13 @@ const descriptions = {
   'telegram-lead-bots':'Настраиваем поиск запросов в открытых обсуждениях и уведомления менеджеров.'
 };
 const items=services.flatMap(group=>group.items.filter(item=>!item.more));
+const footer=document.querySelector('.footer-services');
+for(const item of items) {
+  const link=document.createElement('a');
+  link.href='/services/?service='+item.slug;
+  link.textContent=item.label;
+  footer.append(link);
+}
 const current=items.find(item=>item.slug===new URLSearchParams(location.search).get('service'));
 for(const root of document.querySelectorAll('.catalog')){
   for(const group of services){
@@ -41,7 +48,7 @@ const detail=document.querySelector('#detail');
 if(detail){
   initHeader();
   document.title=(current?.label||'Услуги')+' — IT Studio';
-  detail.innerHTML='<h1 class="display"></h1><p></p><button class="btn" data-request>Обсудить проект ↗</button>';
+  detail.innerHTML='<h1 class="display"></h1><p></p><button class="btn" data-request>Обсудить проект</button>';
   detail.querySelector('h1').textContent=current?.label||'Услуги IT Studio';
   detail.querySelector('p').textContent=current?descriptions[current.slug]:'Разработка, реклама, поисковое продвижение и привлечение клиентов для B2B.';
 }
