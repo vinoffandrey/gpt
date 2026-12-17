@@ -142,3 +142,22 @@ body,.site-header,.site-nav,.blog,.services-page{background:#fff}
  .fruit-map a:nth-of-type(even){right:0;left:auto}
  .fruit-map a:nth-of-type(3){left:0;right:auto}
 }
+.approach{
+ display:grid;grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+ gap:clamp(36px,7vw,120px);align-items:start;
+ margin-inline:var(--pad-x);width:auto;padding-block:clamp(38px,4vw,70px);
+ border-bottom:1px solid var(--line);scroll-margin-top:var(--header-h)
+}
+.approach h2{font-size:clamp(27px,2.7vw,44px)}
+.approach h2+p{font-size:clamp(17px,1.48vw,25px);line-height:1.45;letter-spacing:-.02em;max-width:34ch;margin-top:18px}
+.approach-steps{display:grid;gap:22px;list-style:none;padding:0;margin:0}
+.approach-steps li{display:grid;grid-template-columns:32px 1fr;gap:18px}
+.approach-steps svg{width:32px;fill:none;stroke:var(--rose);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.approach-steps h3{font-size:clamp(17px,1.3vw,21px);line-height:1.3;letter-spacing:-.025em;font-weight:700}
+.approach-steps p{margin-top:5px;font-size:clamp(14px,1.08vw,17px);line-height:1.5;color:var(--ink-soft);max-width:57ch}
+@media(max-width:760px){
+ .approach{grid-template-columns:1fr;gap:26px;padding-block:32px}
+ .approach h2+p{margin-top:12px}
+ .approach-steps li{gap:12px;grid-template-columns:26px 1fr}
+ .approach-steps svg{width:26px}
+}
