@@ -16,7 +16,7 @@ function card(c, i) {
   const size = i % 3 === 0 ? 'case--wide' : i % 3 === 1 ? 'case--tall' : 'case--base';
   const tags = c.services.map((s) => `<li>${esc(dirLabel[s] || s)}</li>`).join('');
   return `
-    <article class="case ${size}" data-reveal data-services="${esc(c.services.join(' '))}">
+    <article class="case ${size}" data-services="${esc(c.services.join(' '))}">
       <a class="case__link" href="${esc(c.url)}" target="_blank" rel="noopener" draggable="false">
         <figure class="case__media">
           <span class="case-sector">${esc(c.sectors[0])}</span>
@@ -41,6 +41,7 @@ export function initCases() {
 
   track.innerHTML = cases.map(card).join('');
   track.setAttribute('data-native-scroll', '');
+  track.setAttribute('data-reveal','');
 
 
 
@@ -48,16 +49,21 @@ export function initCases() {
   filterRoot.innerHTML = directions.map((d, i) => `
     <button class="filter__btn" type="button" data-filter="${d.id}" aria-pressed="${i === 0}">${esc(d.label)}</button>`).join('');
 
-  const sector = document.querySelector('.sector-picker select');
+  const niches=document.querySelector('[data-niches]');
+  let sector='';
+  const names=[...new Set(cases.map(c=>c.sectors[0]))];
+  niches.innerHTML=['',...names].map(name=>
+    `<button class="filter__btn" type="button" data-sector="${esc(name)}" aria-pressed="${!name}">${esc(name||'Все')}</button>`
+  ).join('');
   const links = document.querySelector('.sector-list');
   const sectors = [...new Set([0,1].flatMap(i=>cases.map(c=>c.sectors[i])))];
   for (const name of sectors) {
-    sector.add(new Option(name,name));
+
     const link=document.createElement('a');
     link.href='#cases';
     link.textContent=name;
     link.addEventListener('click',()=>{
-      sector.value=name;
+      sector=cases.find(c=>c.sectors.includes(name)).sectors[0];
       apply('all');
     });
     links.append(link);
@@ -65,35 +71,43 @@ export function initCases() {
   let direction='all';
   function apply(next) {
     direction=next;
+    niches.querySelectorAll('button').forEach(button=>{
+      button.setAttribute('aria-pressed',String(button.dataset.sector===sector));
+    });
     filterRoot.querySelectorAll('[data-filter]').forEach(button=>{
       button.setAttribute('aria-pressed',String(button.dataset.filter===direction));
     });
     let count=0;
     track.querySelectorAll('.case').forEach((el,i)=>{
       const show=(direction==='all'||cases[i].services.includes(direction)) &&
-        (!sector.value||cases[i].sectors.includes(sector.value));
+        (!sector||cases[i].sectors.includes(sector));
       el.hidden=!show;
       if(show) count++;
     });
     empty.hidden=count>0;
     track.hidden=!count;
-    track.scrollLeft=0;
+    track.scrollTo({left:0,top:0,behavior:'instant'});
     updateNav();
   }
   filterRoot.addEventListener('click',event=>{
     const button=event.target.closest('[data-filter]');
     if(button) apply(button.dataset.filter);
   });
-  sector.addEventListener('change',()=>apply(direction));
+  niches.addEventListener('click',event=>{
+    const button=event.target.closest('[data-sector]');
+    if(!button)return;
+    sector=button.dataset.sector;
+    apply(direction);
+  });
   empty.querySelector('button').addEventListener('click',()=>{
-    sector.value='';
+    sector='';
     apply('all');
   });
 
   /* ---------- кнопки и клавиатура ---------- */
   const prev = document.querySelector('[data-cases-prev]');
   const next = document.querySelector('[data-cases-next]');
-  const step = () => Math.max(280, track.clientWidth * 0.7);
+  const step = () => (track.querySelector('.case:not([hidden])')?.offsetWidth || 280) + parseFloat(getComputedStyle(track).columnGap);
   prev.addEventListener('click', () => track.scrollBy({ left: -step(), behavior: scrollBehavior() }));
   next.addEventListener('click', () => track.scrollBy({ left: step(), behavior: scrollBehavior() }));
   track.addEventListener('keydown', (e) => {

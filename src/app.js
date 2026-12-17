@@ -13,8 +13,8 @@ import { initQuiz } from './sections/quiz.js';
 import { initHeader } from './core/header.js';
 import { initSmoothScroll } from './core/smoothScroll.js';
 import { initReveal } from './core/reveal.js';
-import { TreeStage } from './tree/TreeStage.js';
-import { initStageController } from './tree/stageController.js';
+import { Orchard } from './tree/renderers/orchard.js';
+import { initRail } from './sections/rail.js';
 
 function boot() {
   renderServices();
@@ -24,35 +24,34 @@ function boot() {
   initQuiz();
   initPlaceholders();
 
-  const treeRoot = document.querySelector('[data-tree-root]');
-  if (treeRoot) {
-    const stage = new TreeStage(treeRoot);
-    initStageController(stage);
-    const links=document.querySelector('.growth-links');
-    let previewTimer;
-    const preview=id=>{
-      clearTimeout(previewTimer);
-      if(stage.current==='sprout' && !stage.reduced && stage.renderer.show) {
-        previewTimer=setTimeout(()=>{
-          if(stage.current==='sprout') stage.renderer.setStage(id);
-        },180);
-      }
-    };
-    for(const link of links.querySelectorAll('a')){
-      const section=document.querySelector(link.hash);
-      const show=()=>preview(section.dataset.treeStage);
-      link.addEventListener('pointerenter',show);
-      link.addEventListener('focus',show);
-      link.addEventListener('click',()=>{
-        section.querySelector('details').open=true;
-      });
-    }
-    links.addEventListener('pointerleave',()=>preview('sprout'));
-    links.addEventListener('focusout',event=>{
-      if(!links.contains(event.relatedTarget))preview('sprout');
-    });
-    window.treeStage = stage; // для отладки из консоли: treeStage.setStage('blooming')
+  const map=document.querySelector('.fruit-map');
+  const fruitLinks=[
+    ['ai-landings','Лендинги'], ['ecommerce','Интернет-магазины'],
+    ['yandex-direct','Яндекс Директ'], ['telegram-ads','Telegram Ads'],
+    ['seo','SEO'], ['yandex-maps','Яндекс Карты'],
+    ['ai-bots','ИИ-боты'], ['email-outreach','Email-аутрич']
+  ];
+  for (const [slug,label] of fruitLinks) {
+    const link=document.createElement('a');
+    link.href='/services/?service='+slug;
+    link.textContent=label;
+    map.append(link);
   }
+  const heroTree=new Orchard();
+  heroTree.mount(map.querySelector('.adult-tree'));
+  heroTree.setStage('fruiting');
+
+  const tree = new Orchard();
+  tree.mount(document.querySelector('[data-tree-root]'));
+  const panels=document.querySelectorAll('.service details');
+  for(const panel of panels) {
+    const id=panel.closest('.service').dataset.treeStage;
+    if(panel.open)tree.setStage(id);
+    panel.addEventListener('toggle',()=>{
+      if(panel.open && tree.id!==id) tree.setStage(id);
+    });
+  }
+  document.querySelectorAll('.rail').forEach(initRail);
 
   initTrail();
   initHeader();
