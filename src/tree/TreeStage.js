@@ -9,7 +9,7 @@
  * Секции страницы про сцену ничего не знают: их связывает ./stageController.js.
  */
 import { treeConfig } from './tree-config.js';
-import { PlaceholderRenderer } from './renderers/placeholderRenderer.js';
+import { Orchard } from './renderers/orchard.js';
 import { VideoRenderer } from './renderers/videoRenderer.js';
 import { dropLemons as runDrop, landAll, prepareSlots } from './lemonDrop.js';
 
@@ -72,7 +72,7 @@ export class TreeStage {
       const postersOnly = narrow || saveData || this.reduced;
       return new VideoRenderer(this.config, { postersOnly });
     }
-    return new PlaceholderRenderer();
+    return new Orchard();
   }
 
   setStage(id) {

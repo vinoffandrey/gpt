@@ -6,13 +6,13 @@
  * поэтому анимация не мешает скроллу: лимон «догоняет» свою лунку.
  * Если лунка ниже экрана, лимон улетает за нижний край, а в лунке появляется сразу.
  */
-import { buildLemonSvg } from './renderers/svgTree.js';
+const fruitMarkup = '<span class="picked-fruit" aria-hidden="true"></span>';
 
 const easeOut = (t) => 1 - (1 - t) ** 3;
 
 export function prepareSlots(slots) {
   slots.forEach((slot) => {
-    if (!slot.firstElementChild) slot.innerHTML = buildLemonSvg();
+    if (!slot.firstElementChild) slot.innerHTML = fruitMarkup;
   });
 }
 
@@ -40,7 +40,7 @@ export function dropLemons(origins, slots, { durationMs = 1250, staggerMs = 90 }
   for (let i = 0; i < count; i += 1) {
     const el = document.createElement('div');
     el.className = 'lemon-fall__item';
-    el.innerHTML = buildLemonSvg();
+    el.innerHTML = fruitMarkup;
     layer.append(el);
     const o = origins[i];
     const size = Math.max(28, o.size);
@@ -53,7 +53,7 @@ export function dropLemons(origins, slots, { durationMs = 1250, staggerMs = 90 }
       y0: o.y,
       size,
       delay: i * staggerMs + Math.random() * 40,
-      spin: (Math.random() > 0.5 ? 1 : -1) * (40 + Math.random() * 70),
+      spin: (Math.random() > 0.5 ? 1 : -1) * (12 + Math.random() * 24),
       landed: false,
     });
   }
@@ -89,7 +89,7 @@ export function dropLemons(origins, slots, { durationMs = 1250, staggerMs = 90 }
           rot = it.spin * k;
         } else {
           const k = (t - fallShare) / (1 - fallShare);
-          const h = Math.min(46, fallDist * 0.08);
+          const h = Math.min(6, fallDist * 0.012);
           y = ty - h * 4 * k * (1 - k);           // один затухающий отскок
           x = tx;
           rot = it.spin + 8 * Math.sin(k * Math.PI);

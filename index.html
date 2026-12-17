@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Название агентства — сайты, реклама, поиск и аутрич</title>
+  <title>IT Studio — сайты, реклама, поиск и аутрич</title>
   <meta name="description" content="Находим, где теряются клиенты, и выстраиваем систему, которая даёт заявки: сайты, реклама, SEO и аутрич.">
   <meta name="theme-color" content="#F4EFE6">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cellipse cx='16' cy='18' rx='11' ry='8.5' fill='%23F2C94C' transform='rotate(-25 16 18)'/%3E%3Cpath d='M17 9c2-5 7-6 9-5-1 4-5 6-9 5z' fill='%237A9A3E'/%3E%3C/svg%3E">
@@ -18,6 +18,7 @@
 
   <script>if(location.protocol !== 'file:') document.documentElement.classList.add('js');</script>
   <script type="module" src="src/app.js"></script>
+  <link rel="stylesheet" href="styles/studio.css">
 </head>
 <body>
   <noscript><p class="demo-note">Для дерева, фильтров и квиза включите JavaScript. Основные разделы доступны ниже.</p></noscript>
@@ -26,12 +27,12 @@
   <!-- 0. Шапка -->
   <header class="site-header" data-header>
     <div class="site-header__inner">
-      <a class="logo" href="#top" aria-label="Название агентства — на главную">
+      <a class="logo" href="#top" aria-label="IT Studio — на главную">
         <svg class="logo__lemon" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
           <ellipse cx="15" cy="18" rx="10.5" ry="8" transform="rotate(-25 15 18)" fill="#F2C94C" />
           <path d="M16 10c1.5-4.5 6-6 9-5.4-.8 3.8-4.8 6.2-9 5.4z" fill="#7A9A3E" />
         </svg>
-        <span class="logo__text">Название агентства</span>
+        <span class="logo__text">IT Studio</span>
       </a>
 
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-nav-toggle>
@@ -63,38 +64,23 @@
 
         <!-- 1. Hero -->
         <section class="hero screen snap" data-tree-stage="sprout" aria-labelledby="hero-title">
-          <p class="kicker" data-reveal>Сайты · реклама · поиск · аутрич</p>
+          <p class="kicker" data-reveal>Маркетинговое агентство</p>
           <h1 class="hero__title display" id="hero-title" data-reveal>
-            Бизнес не&nbsp;приносит <span class="mark">плоды</span>?
+            От первого клика<br>до <em>продажи</em>
           </h1>
-          <!--
-            Варианты подзаголовка (выбрать один):
-            A. Находим, где по дороге теряются клиенты, и выстраиваем систему: сайт, реклама и поиск работают вместе и приносят заявки.
-            B. Разбираем путь клиента от первого клика до оплаты, закрываем дыры и усиливаем то, что приносит деньги.
-            C. Сначала считаем, сколько заявок вы недополучаете и почему. Потом строим систему, которая их возвращает.
-          -->
           <p class="hero__lead" data-reveal>
-            Находим, где по дороге теряются клиенты, и выстраиваем систему: сайт, реклама и поиск работают вместе и приносят заявки.
+            Разрабатываем сайты, ведём рекламу и продвигаем компании в поиске. По данным аналитики и CRM выясняем, какие каналы приносят продажи.
           </p>
           <div class="hero__actions" data-reveal>
-            <a class="btn btn--lemon" href="#quiz">Разобрать мою ситуацию</a>
+            <a class="btn btn--lemon" href="#quiz">Обсудить задачу</a>
             <a class="link-arrow" href="#cases">Смотреть кейсы
               <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h13M13 6l6 6-6 6" /></svg>
             </a>
           </div>
 
-          <aside class="hero__questions" aria-label="С чего начинаем" data-reveal>
-            <p class="hero__questions-title">Начинаем с трёх вопросов</p>
-            <ol>
-              <li>Сколько сейчас стоит одна заявка?</li>
-              <li>На каком шаге уходят люди?</li>
-              <li>Что можно починить за первый месяц?</li>
-            </ol>
-          </aside>
-
           <a class="scroll-hint" href="#philosophy">
             <span class="scroll-hint__line" aria-hidden="true"></span>
-            <span>Листайте — дерево растёт</span>
+            <span>Наш подход</span>
           </a>
         </section>
 
@@ -102,10 +88,10 @@
         <section class="philosophy screen snap" id="philosophy" data-tree-stage="watering" aria-labelledby="philosophy-title">
           <p class="kicker" data-reveal>Как мы думаем</p>
           <h2 class="section-title display" id="philosophy-title" data-reveal>
-            Продаём не&nbsp;просто услуги, а&nbsp;<span class="mark">стратегию</span>
+            Где вы теряете клиентов?
           </h2>
           <p class="section-lead" data-reveal>
-            Реклама без расчёта — полив наугад. Сначала смотрим, где корни и куда уходит вода, потом решаем, что сажать.
+            Если переходов много, а заявок мало, увеличение бюджета может лишь поднять расходы. Сначала проверяем весь путь клиента.
           </p>
 
           <div class="trail" data-trail>
@@ -116,7 +102,7 @@
                 <div class="trail__body">
                   <h3 class="trail__title">Смотрим сайт и воронку</h3>
                   <p>Анализируем поведение людей на вашем сайте, просчитываем воронку и конверсию по этапам.</p>
-                  <p class="trail__out"><b>На выходе:</b> карта воронки с цифрами — где и сколько клиентов уходит.</p>
+                  <p class="trail__out">Считаем, сколько посетителей доходят до заявки и сколько заявок превращаются в сделки.</p>
                 </div>
               </li>
               <li class="trail__step" data-trail-step data-reveal>
@@ -124,7 +110,7 @@
                 <div class="trail__body">
                   <h3 class="trail__title">Проверяем рекламу</h3>
                   <p>Проводим аудит работающих рекламных каналов.</p>
-                  <p class="trail__out"><b>На выходе:</b> список того, что сливает бюджет, и того, что стоит усилить.</p>
+                  <p class="trail__out">Сравниваем стоимость привлечения клиента по кампаниям. Предлагаем, куда перераспределить бюджет.</p>
                 </div>
               </li>
               <li class="trail__step" data-trail-step data-reveal>
@@ -132,7 +118,7 @@
                 <div class="trail__body">
                   <h3 class="trail__title">Изучаем рынок</h3>
                   <p>Изучаем рынок, спрос и конкурентов.</p>
-                  <p class="trail__out"><b>На выходе:</b> объём спроса, цены и офферы конкурентов, свободные ниши.</p>
+                  <p class="trail__out">Оцениваем спрос, сравниваем цены и условия конкурентов.</p>
                 </div>
               </li>
               <li class="trail__step" data-trail-step data-reveal>
@@ -140,7 +126,7 @@
                 <div class="trail__body">
                   <h3 class="trail__title">Собираем стратегию</h3>
                   <p>Формируем стратегию.</p>
-                  <p class="trail__out"><b>На выходе:</b> план на 3 месяца — каналы, бюджет и ожидаемая цена заявки.</p>
+                  <p class="trail__out">Согласуем каналы, бюджет и прогноз стоимости заявки на три месяца.</p>
                 </div>
               </li>
             </ol>
@@ -150,10 +136,9 @@
         <!-- 3. Услуги: подсекции генерируются из src/data/services.js -->
         <section class="services" id="services" aria-labelledby="services-title">
           <header class="services__intro">
-            <p class="kicker" data-reveal>Услуги</p>
-            <h2 class="section-title display" id="services-title" data-reveal>Что мы выращиваем</h2>
+            <h2 class="section-title display" id="services-title" data-reveal>Услуги</h2>
             <p class="section-lead" data-reveal>
-              Четыре направления. Можно взять одно, но сильнее всего они работают вместе: сайт держит, реклама поливает, поиск даёт цвет, аутрич собирает урожай.
+              Можно поручить нам одно направление или вести несколько каналов с общей аналитикой.
             </p>
           </header>
           <div class="services__groups" data-services-root></div>
@@ -161,7 +146,7 @@
 
         <!-- 4. Переход: лимоны падают -->
         <section class="drop-zone" data-tree-stage="drop" aria-label="Переход к кейсам">
-          <p class="drop-zone__text display" data-reveal>Урожай не&nbsp;висит на&nbsp;ветке вечно. Его&nbsp;собирают.</p>
+          <p class="drop-zone__text display" data-reveal>Как это работает на&nbsp;практике</p>
           <p class="drop-zone__sub" data-reveal>Ниже — что выросло у клиентов.</p>
         </section>
       </div>
@@ -184,8 +169,7 @@
           <span class="lemon-slot" data-lemon-slot style="--x: 88%; --r: -28deg"></span>
         </div>
         <div class="cases__titles">
-          <p class="kicker kicker--light" data-reveal>Кейсы</p>
-          <h2 class="section-title display" id="cases-title" data-reveal>Что выросло у&nbsp;клиентов</h2>
+          <h2 class="section-title display" id="cases-title" data-reveal>Кейсы</h2>
         </div>
       </div>
 
@@ -213,8 +197,7 @@
     <!-- 6. Блог -->
     <section class="blog" id="blog" aria-labelledby="blog-title">
       <div class="blog__head">
-        <p class="kicker" data-reveal>Блог</p>
-        <h2 class="section-title display" id="blog-title" data-reveal>Записки садовника</h2>
+        <h2 class="section-title display" id="blog-title" data-reveal>Блог агентства</h2>
         <a class="link-arrow blog__all" href="/blog" data-reveal>Все статьи
           <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h13M13 6l6 6-6 6" /></svg>
         </a>
@@ -237,7 +220,7 @@
     <section class="quiz" id="quiz" aria-labelledby="quiz-title">
       <div class="quiz__intro">
         <p class="kicker" data-reveal>Разбор за 2 минуты</p>
-        <h2 class="section-title display" id="quiz-title" data-reveal>Посмотрим, что мешает вашему дереву плодоносить</h2>
+        <h2 class="section-title display" id="quiz-title" data-reveal>Расскажите о&nbsp;проекте</h2>
         <p class="section-lead" data-reveal>Пять коротких шагов, чтобы понять вашу задачу. Демо-версия: ответы пока не отправляются.</p>
       </div>
       <div class="quiz__panel" data-quiz-root></div>
@@ -271,7 +254,7 @@
       <div>
         <h2 class="site-footer__label">Реквизиты</h2>
         <ul class="plain-list plain-list--muted">
-          <li>ООО «Название агентства»</li>
+          <li>ООО «IT Studio»</li>
           <li>ИНН 0000000000</li>
           <li>ОГРН 0000000000000</li>
         </ul>
@@ -284,7 +267,7 @@
       </div>
     </div>
     <div class="site-footer__bottom">
-      <p>© <span data-year>2026</span> Название агентства</p>
+      <p>© <span data-year>2026</span> IT Studio</p>
       <a class="to-top" href="#top">Наверх ↑</a>
     </div>
     <svg class="site-footer__lemon" viewBox="0 0 120 120" aria-hidden="true" focusable="false">

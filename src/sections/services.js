@@ -22,7 +22,7 @@ function group(s) {
       <div class="service__meta" data-reveal>
         <span class="service__num">${esc(s.num)}</span>
         <span class="service__rule" aria-hidden="true"></span>
-        <span class="service__note">${esc(s.note)}</span>
+
       </div>
       <h3 class="service__title display" id="service-${esc(s.id)}-title" data-reveal>${esc(s.title)}</h3>
       <p class="service__tagline" data-reveal>${esc(s.tagline)}</p>

@@ -1,0 +1,97 @@
+:root {
+  --cream:#f5f2ea;
+  --green-deep:#182e24;
+  --lemon:#ebc54d;
+  --r-media:2px;
+  --fs-h2:clamp(2.35rem,5vw,6rem);
+  --font-display:Georgia,"Times New Roman",serif;
+}
+.display {font-weight:400;letter-spacing:-.045em;line-height:1.04}
+.grove {background:radial-gradient(ellipse 42% 52% at 76% 38%,#fffdf5,transparent),linear-gradient(112deg,#f6f4ee 53%,#e0ddcf);background-attachment:fixed}
+.hero {justify-content:center;padding-block:calc(var(--header-h) + 6vh) 10vh}
+.hero__title {max-width:none;font-size:clamp(3rem,6.45vw,9rem);line-height:1.01}
+.hero__title em {color:#496242}
+.hero__lead {max-width:42ch;font-size:clamp(1rem,1.35vw,1.4rem);line-height:1.55;color:#404b42}
+.kicker {font-size:.77rem;letter-spacing:.13em}
+.mark {background:none;padding:0}
+.btn {border-radius:4px;font-weight:550}
+.site-nav__cta {--bg:var(--green-deep);--fg:white}
+.stage__caption {display:none}
+.stage__layer {display:grid;place-items:center}
+.orchard {
+  width:min(100%,71svh);
+  aspect-ratio:200/224;
+  position:relative;
+  transform:scale(calc(1 + var(--travel,0)*.035));
+  transform-origin:50% 95%;
+  transition:transform .65s ease-out;
+}
+.orchard::before,.orchard::after {
+  content:"";position:absolute;bottom:-1%;left:29%;width:43%;height:6%;
+  background:radial-gradient(ellipse,#23190999,transparent 71%);filter:blur(3px)
+}
+.orchard::before {width:72%;left:28%;bottom:-2%;opacity:.48;transform:rotate(3deg);filter:blur(9px)}
+.plant {
+  position:absolute;inset:0;background:url(../img/tree.png) no-repeat;
+  background-size:300% 178.57143%;opacity:0;z-index:1;
+  clip-path:polygon(0 0,28% 0,32% 2%,68% 2%,72% 0,100% 0,100% 100%,0 100%);
+  transition:opacity .95s ease-in-out .18s, filter 1.1s;
+  filter:blur(2px);
+}
+.plant.young {top:18%;bottom:-18%;clip-path:inset(0 0 20% 0)}
+.plant.visible {opacity:1;filter:none;transition-delay:0s}
+.plant.canopy {filter:saturate(.76) brightness(.93)}
+.orchard[data-stage="drop"] .plant {transition-duration:.25s;transition-delay:0s}
+.picked-fruit {
+  display:block;width:100%;height:100%;
+  background:url(../img/tree.png) 55.35% 58.9% / 3000% 1455% no-repeat;
+  clip-path:ellipse(45% 45% at 50% 50%);
+}
+@media(max-width:1023px){
+  .hero__title {font-size:clamp(2rem,10vw,5.7rem)}
+  .hero {justify-content:flex-start;padding-top:calc(var(--header-h) + 6vh);padding-bottom:40svh}
+  .hero .scroll-hint {display:none}
+  .stage {height:39svh;top:60svh;width:100%;opacity:.14;transition:opacity .5s}
+  .stage[data-stage="sprout"] {opacity:1}
+  .orchard {width:min(68vw,32svh)}
+  .grove__stage {overflow:visible}
+  .grove {background-attachment:scroll}
+}
+@media(prefers-reduced-motion:reduce){.orchard {transform:none}}
+.hero__title {font-size:clamp(3rem,6.1vw,9rem)}
+.chips {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 1.6rem}
+.chip {padding:.72rem 0;border:0;border-top:1px solid var(--line);border-radius:0;justify-content:space-between;font-weight:450;line-height:1.35}
+.chip .chip__arrow {color:inherit;background:transparent}
+.chip:hover,.chip:focus-visible {background:transparent;color:#4b653a;text-decoration:underline;text-underline-offset:.25em}
+.ripening {
+  position:absolute;z-index:2;width:11%;height:13.392857%;
+  margin-left:-5.5%;margin-top:-7.5%;
+  background:url(../img/tree.png) no-repeat;background-size:2727.273% 1333.333%;
+  mask-image:radial-gradient(ellipse closest-side,#000 79%,transparent);
+  opacity:0;filter:saturate(.25);transition:opacity .28s,filter .5s
+}
+.ripe .ripening {opacity:1;filter:saturate(1);transition:opacity .85s ease var(--delay),filter 1.4s ease var(--delay)}
+.orchard[data-stage="drop"]:not(.ripe) .ripening {transition:opacity .1s}
+@media(max-width:1023px){
+  .hero__title {font-size:clamp(2rem,10vw,5.7rem)}
+  .grove .service,.grove .philosophy {padding-bottom:40svh}
+  .stage {opacity:1}
+  .orchard {transition:opacity .38s,transform .6s}
+  .stage.is-static .orchard {opacity:.08}
+  .stage.is-static[data-stage="sprout"] .orchard {opacity:1}
+}
+@media(max-width:620px){.chips {grid-template-columns:1fr}}
+.chip {width:100%}
+@property --growth {
+  syntax:"<percentage>";
+  initial-value:115%;
+  inherits:false;
+}
+@media(prefers-reduced-motion:no-preference){
+  .plant.visible:not(:first-child) {
+    animation:unfold 1.35s cubic-bezier(.22,.6,.25,1) both;
+    mask-image:radial-gradient(ellipse 75% 100% at 50% 75%,black var(--growth),transparent calc(var(--growth) + 32%))
+  }
+  @keyframes unfold {from {--growth:19%} to {--growth:115%}}
+}
+
