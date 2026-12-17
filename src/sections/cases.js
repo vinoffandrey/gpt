@@ -69,6 +69,8 @@ export function initCases() {
     });
     links.append(link);
   }
+  const cards=[...track.querySelectorAll('.case')];
+  let revision=0;
   let direction='all';
   function apply(next) {
     direction=next;
@@ -78,17 +80,61 @@ export function initCases() {
     filterRoot.querySelectorAll('[data-filter]').forEach(button=>{
       button.setAttribute('aria-pressed',String(button.dataset.filter===direction));
     });
-    let count=0;
-    track.querySelectorAll('.case').forEach((el,i)=>{
-      const show=(direction==='all'||cases[i].services.includes(direction)) &&
-        (!sector||cases[i].sectors.includes(sector));
-      el.hidden=!show;
-      if(show) count++;
+    const matches=cases.map(c=>(direction==='all'||c.services.includes(direction)) &&
+      (!sector||c.sectors.includes(sector)));
+    animateFilter(matches);
+  }
+
+  async function animateFilter(matches) {
+    const run=++revision;
+    const motion=scrollBehavior()==='smooth' && typeof track.animate==='function';
+    const bounds=track.getBoundingClientRect();
+    const inView=r=>r.right>bounds.left && r.left<bounds.right;
+    const links=cards.map(card=>card.querySelector('.case__link'));
+    const before=links.map(link=>link.getBoundingClientRect());
+    for(const link of links) link.getAnimations().forEach(a=>a.cancel());
+
+    if(motion && bounds.bottom>0 && bounds.top<innerHeight){
+      const exits=[];
+      links.forEach((link,i)=>{
+        if(cards[i].hidden || matches[i] || !inView(before[i]))return;
+        const fade=link.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.96)'}],
+          {duration:185,easing:'ease-out',fill:'forwards'});
+        exits.push(fade.finished.catch(()=>{}));
+      });
+      await Promise.all(exits);
+      if(run!==revision)return;
+    }
+
+    const wasHidden=cards.map(card=>card.hidden);
+    cards.forEach((card,i)=>{
+      card.hidden=!matches[i];
+      links[i].getAnimations().forEach(a=>a.cancel());
     });
-    empty.hidden=count>0;
-    track.hidden=!count;
+    const any=matches.some(Boolean);
+    empty.hidden=any;
+    track.hidden=!any;
     track.scrollTo({left:0,top:0,behavior:'instant'});
     updateNav();
+    if(!motion)return;
+    if(!any){
+      empty.animate([{opacity:0},{opacity:1}],{duration:260});
+      return;
+    }
+    const after=links.map(link=>link.getBoundingClientRect());
+    const viewport=track.getBoundingClientRect();
+    links.forEach((link,i)=>{
+      if(!matches[i] || after[i].left>=viewport.right || after[i].right<=viewport.left)return;
+      const fresh=wasHidden[i] || !inView(before[i]);
+      const dx=before[i].left-after[i].left;
+      if(!fresh && Math.abs(dx)<1)return;
+      link.animate([
+        fresh ? {opacity:0,transform:'translateX(26px) scale(.98)'} :
+          {opacity:1,transform:'translateX('+dx+'px)'},
+        {opacity:1,transform:'none'}
+      ],{duration:420,easing:'cubic-bezier(.2,.72,.2,1)',fill:'backwards',
+        delay:fresh?Math.min(120,Math.round((after[i].left-viewport.left)/after[i].width)*55):0});
+    });
   }
   filterRoot.addEventListener('click',event=>{
     const button=event.target.closest('[data-filter]');

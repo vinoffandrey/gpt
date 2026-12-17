@@ -202,8 +202,8 @@
 .chip__arrow svg { width: 1rem; height: 1rem; fill: none; stroke: currentColor; stroke-width: 2.2; transform: rotate(-45deg); transition: transform .35s var(--ease); }
 .chip:hover, .chip:focus-visible { background: var(--green-deep); color: var(--cream); }
 .chip:hover .chip__hint, .chip:focus-visible .chip__hint { color: var(--leaf-soft); }
-.chip:hover .chip__arrow, .chip:focus-visible .chip__arrow { background: var(--lemon); color: var(--ink); }
-.chip:hover .chip__arrow svg, .chip:focus-visible .chip__arrow svg { transform: rotate(0); }
+
+
 .chip--more { border-style: dashed; }
 
 /* ---------- 4. Переход ---------- */

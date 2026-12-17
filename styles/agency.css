@@ -168,10 +168,10 @@ body,.site-header,.site-nav,.blog,.services-page{background:#fff}
 .service .service-intro{font-size:clamp(14px,1.08vw,17px);color:var(--ink-soft);max-width:57ch;margin:0 0 16px;line-height:1.55}
 .service .chips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 24px;max-width:none;margin:0 0 22px}
 .service .chips li{border-top:1px solid var(--line);min-width:0}
-.service .chips .chip{width:100%;height:100%;min-height:48px;display:flex;justify-content:space-between;align-items:center;padding:11px 0;gap:8px;line-height:1.35;border:0;border-radius:0;font-size:clamp(14px,1.12vw,18px);font-weight:600;background:none;transition:color .25s,padding .25s}
+.service .chips .chip{width:100%;height:100%;min-height:48px;display:flex;justify-content:space-between;align-items:center;padding:11px 0;gap:8px;line-height:1.35;border:0;border-radius:0;font-size:clamp(14px,1.12vw,18px);font-weight:600;background:none;transition:color .25s}
 .service .chip__arrow{background:transparent;color:var(--accent);width:20px;height:20px}
 .service .chip__hint{font-size:13px;font-weight:450;margin-top:3px}
-.service .chips .chip:is(:hover,:focus-visible){color:var(--rose);padding-left:6px}
+.service .chips .chip:is(:hover,:focus-visible){color:var(--rose)}
 .service .chips .chip:hover .chip__hint{color:inherit}
 .cases .case:nth-child(n) .case__media{
   isolation:isolate;overflow:hidden;position:relative;
@@ -197,3 +197,97 @@ body,.site-header,.site-nav,.blog,.services-page{background:#fff}
  .post-lead .funnel{width:100%;aspect-ratio:1;background-size:303% 202%;background-position:0 0}
  .cases .case:nth-child(n) .case__media{min-height:170px;padding:15px}
 }
+
+.site-header{transition:transform .32s cubic-bezier(.22,.7,.25,1),border-color .25s}
+.site-header.is-hidden{transform:translateY(-101%)}
+.site-header.is-hidden .catalog{visibility:hidden;opacity:0}
+.logo__text{font-size:clamp(30px,2.4vw,39px);gap:5px}
+.logo__text b{color:#e45a5a;font-weight:inherit}
+.logo__text small{font-size:clamp(13px,1vw,16px);font-weight:550;color:#4b4c51}
+.site-header .phone{font-size:clamp(17px,1.35vw,22px);font-weight:750}
+.up:not([hidden]){border:2px solid #676970;color:#292b31;box-shadow:0 3px 14px #191c2624;transition:border-color .25s,color .25s}
+.up:not([hidden]):hover{border-color:var(--red);color:var(--rose)}
+.service .chips .chip__arrow,.service .chips .chip__arrow svg{transform:none;transition:color .25s}
+.service .chips .chip__arrow svg{transform:rotate(-45deg)}
+.service .chips .chip__arrow{flex:0 0 20px}
+.service .chips .chip:hover .chip__arrow{color:#d8363f}
+.cases__titles{max-width:none;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.cases .cases__titles h2{font-size:clamp(29px,2.85vw,48px)}
+.cases-all{color:white;white-space:nowrap}
+.cases-all:hover{color:#ffd2d3}
+.cases .case__title{font-size:clamp(19px,1.42vw,25px);letter-spacing:-.02em}
+.case__body .case__niche{font-size:clamp(14px,1.05vw,18px)}
+.cases .case__tags li{font-size:13px;padding:4px 10px}
+.cases .case__more{font-size:15px}
+.case .case__media .case-sector{font-size:clamp(14px,4.1cqw,18px)}
+.case .case__media .case__label{font-size:clamp(13px,3.8cqw,17px)}
+.case .case__media .case__metric{width:55%}
+.cases .filter__btn{font-size:14px}
+.cases .filter-row>span{font-size:14px}
+.cases__track{overflow-anchor:none}
+:is(.hero,.approach,.services.grove,.blog,.quiz,.partners,.services-page){
+ position:relative;isolation:isolate
+}
+:is(.hero,.approach,.services.grove,.blog,.quiz,.partners,.services-page)::before,
+.hero::after,.blog::after{
+ content:"";position:absolute;z-index:-1;pointer-events:none;
+ background:url('../img/citrus-leaves.svg') center/contain no-repeat;
+ width:clamp(76px,10vw,170px);aspect-ratio:1;opacity:.105
+}
+.hero::before{left:31%;top:16%;rotate:24deg}
+.hero::after,.blog::after,.services.grove::before,.services-page::before{
+ background-image:url('../img/citrus-slice.svg');width:clamp(62px,7vw,125px);opacity:.085
+}
+.hero::after{left:43%;bottom:8%;rotate:32deg}
+.approach::before{left:29%;bottom:3%;rotate:-72deg}
+.services.grove::before{right:3%;top:5%;rotate:18deg}
+.blog::before{left:46%;top:3%;rotate:65deg}
+.blog::after{left:2%;bottom:2%;rotate:-32deg}
+.quiz::before{left:34%;bottom:6%;rotate:160deg}
+.partners::before{left:27%;top:0;rotate:18deg;width:80px}
+.services-page::before{right:13%;top:150px}
+@media(max-width:1100px){
+ .logo__text{font-size:29px}
+ .logo__text small{font-size:12px}
+ .site-header .phone{font-size:16px}
+ .site-header__inner{gap:14px}
+ .site-nav__list{gap:1.55vw}
+}
+@media(max-width:860px){
+ .logo__text{font-size:24px;gap:3px}
+ .logo__text small{font-size:11px}
+ .site-header .phone{font-size:15px}
+ .site-header__inner{gap:10px}
+ .cases__titles{padding-right:0}
+ .cases .cases__nav{position:static;align-self:start;margin:0}
+ .cases .cases__toolbar{display:grid;grid-template-columns:1fr;gap:14px}
+ .cases .filter-row:first-child{padding-right:86px}
+ .cases .cases__nav{position:absolute;right:var(--pad-x);top:-5px;bottom:auto}
+ .cases .filter__btn{font-size:13px}
+ .cases-all{font-size:14px}
+ .hero::before{left:auto;right:3%;top:12%;opacity:.065}
+ .hero::after{bottom:4%;left:5%}
+ .approach::before,.services.grove::before,.blog::before,.quiz::before,.partners::before{left:auto;right:4%;top:3%;opacity:.075}
+}
+@media(max-width:600px){
+ .site-header__inner{gap:6px;padding-inline:10px}
+ .logo__text{font-size:21px}
+ .logo__text small{font-size:9.5px}
+ .site-header .phone{font-size:13px}
+ .site-header .btn.callback{padding-inline:8px;font-size:12px}
+ .cases .filter-row:first-child{padding-right:0}
+ .cases .filter-row:first-child>span{margin-bottom:8px}
+ .cases .cases__nav{top:-7px}
+ .cases .round-btn{width:32px;height:32px}
+ .cases .case__tags li{font-size:12px;padding:4px 7px}
+ .blog::before,.partners::before{display:none}
+}
+@media(max-width:375px){
+ .site-header__inner{gap:4px;padding-inline:6px}
+ .site-header .phone{font-size:11.5px}
+ .site-header .btn.callback{padding-inline:6px;font-size:11px}
+ .logo__text{font-size:20px}
+ .logo__text small{font-size:9px;letter-spacing:-.035em}
+}
+@media(prefers-reduced-motion:reduce){.site-header{transition:none}}
+

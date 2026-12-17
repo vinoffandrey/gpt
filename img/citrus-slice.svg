@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" stroke="#dc4f55" fill="none" stroke-width="1.5">
+<circle cx="60" cy="60" r="55"/><circle cx="60" cy="60" r="48"/>
+<path id="segment" d="M64 54 65 21Q66 13 74 18L96 31Q102 36 94 40L67 57Q63 59 64 54Z"/>
+<use href="#segment" transform="rotate(60 60 60)"/><use href="#segment" transform="rotate(120 60 60)"/><use href="#segment" transform="rotate(180 60 60)"/><use href="#segment" transform="rotate(240 60 60)"/><use href="#segment" transform="rotate(300 60 60)"/>
+</svg>

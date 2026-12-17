@@ -74,10 +74,10 @@ body *{font-style:normal!important}
 .grove .service{padding-block:0;display:block}
 .service details{border-top:1px solid #12214430}
 summary{cursor:pointer;list-style:none}
-.service summary{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:1rem 0;font-size:clamp(1.1rem,1.55vw,1.65rem);font-weight:680;line-height:1.2;letter-spacing:-.035em;transition:color .3s,padding .35s}
+.service summary{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:1rem 0;font-size:clamp(1.1rem,1.55vw,1.65rem);font-weight:680;line-height:1.2;letter-spacing:-.035em;transition:color .3s}
 .service summary::after{content:'+';font-size:1.2em;transition:transform .35s}
 .service details[open] summary::after{transform:rotate(45deg)}
-.service summary:hover,.service details[open] summary{color:#e45a5a;padding-left:8px}
+.service summary:hover,.service details[open] summary{color:var(--rose)}
 .chips{margin:0 0 1.4rem;gap:.45rem}
 .chip{min-height:40px;border-radius:9px;background:white;border-color:#dae0ef;padding:.4rem .8rem;font-size:.92rem}
 .chip__arrow{background:transparent;color:inherit}
@@ -124,7 +124,7 @@ summary{cursor:pointer;list-style:none}
 
 .post-row a{grid-template-columns:1fr auto}
 .acc-item__inner p{padding-left:0}
-.site-header.is-hidden{transform:none}
+
 .site-header{box-shadow:0 3px 22px #1a2e5306}
 @media(max-width:600px){
   .hero__title{font-size:6.7vw}

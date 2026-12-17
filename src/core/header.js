@@ -17,11 +17,11 @@ export function initHeader() {
     const y = window.scrollY;
     const delta = y - lastY;
     header.classList.toggle('is-scrolled', y > 8);
-    if (Math.abs(delta) > 6 && !isMenuOpen() && !header.contains(document.activeElement)) {
-      header.classList.toggle('is-hidden', delta > 0 && y > 160);
+    if (Math.abs(delta) > 6 && !isMenuOpen() && !header.querySelector(':focus-visible')) {
+      header.classList.toggle('is-hidden', delta > 0 && y > header.offsetHeight);
       lastY = y;
     }
-    if (y < 10) header.classList.remove('is-hidden');
+    if (isMenuOpen() || y < 10) header.classList.remove('is-hidden');
   };
 
   window.addEventListener('scroll', () => {
