@@ -269,3 +269,7 @@ button.btn.callback,.site-footer .btn,.cases__foot .btn{
  .stage[data-stage=sprout] .orchard{width:min(32svh,72vw);margin-top:-4svh}
 }
 @media(prefers-reduced-motion:reduce){.orchard *{animation:none!important;transition:none!important}}
+
+.grove__content{padding-bottom:32px}
+.cases{padding-top:clamp(24px,3vw,42px)}
+.cases__titles{margin-bottom:8px}

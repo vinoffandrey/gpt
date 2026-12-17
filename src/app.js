@@ -29,9 +29,13 @@ function boot() {
     const stage = new TreeStage(treeRoot);
     initStageController(stage);
     const links=document.querySelector('.growth-links');
+    let previewTimer;
     const preview=id=>{
+      clearTimeout(previewTimer);
       if(stage.current==='sprout' && !stage.reduced && stage.renderer.show) {
-        stage.renderer.setStage(id);
+        previewTimer=setTimeout(()=>{
+          if(stage.current==='sprout') stage.renderer.setStage(id);
+        },180);
       }
     };
     for(const link of links.querySelectorAll('a')){

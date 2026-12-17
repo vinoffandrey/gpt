@@ -15,8 +15,11 @@ export class Orchard {
       frame.style.backgroundPosition = (i%3)*50+'% '+(i<3?'0%':'100%');
       if(i<3) frame.classList.add('young');
       if(i===3) frame.classList.add('canopy');
-      this.scene.append(frame);
-      return frame;
+      const crown=document.createElement('div');
+      crown.className='crown';
+      crown.append(frame);
+      this.scene.append(crown);
+      return crown;
     });
     fruit.forEach(([x,y],i)=>{
       const lemon=document.createElement('span');
@@ -25,7 +28,7 @@ export class Orchard {
       lemon.style.top=(y-176)/2.24+'%';
       lemon.style.setProperty('--delay',i*115+'ms');
       lemon.style.backgroundPosition=((x-11)/578*100)+'% '+((y-15)/370*100)+'%';
-      this.scene.append(lemon);
+      this.layers[5].append(lemon);
     });
   }
   setStage(id) {
@@ -34,9 +37,46 @@ export class Orchard {
     this.show(frames[id]);
   }
   show(index) {
-    this.layers.forEach((frame,i)=>frame.classList.toggle('visible',i===(index===4?5:index)));
+    const next = index === 4 ? 5 : index;
+    if (this.current !== next) {
+      this.changeCrown(next);
+    }
     this.scene.dataset.stage=this.id;
     this.scene.classList.toggle('ripe',index===4);
+  }
+  changeCrown(next) {
+    cancelAnimationFrame(this.animation);
+    const previous=this.current;
+    this.current=next;
+    const incoming=this.layers[next];
+    const outgoing=this.layers[previous];
+    const finish=()=>{
+      this.layers.forEach(layer=>{
+        layer.hidden=layer!==incoming;
+        layer.style.maskImage='';
+      });
+    };
+    if (!outgoing || matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      finish();
+      return;
+    }
+    const start=performance.now();
+    const grow=next>previous;
+    const paint=now=>{
+      const t=Math.max(0, Math.min(1,(now-start)/820));
+      if(t===1){ finish(); return; }
+      const radius=100*t*t*(3-2*t);
+      const edge=(grow?radius:100-radius).toFixed(2)+'%';
+      const mask='radial-gradient(circle farthest-corner at 50% 72%,';
+      const inside=mask+'black '+edge+', transparent '+edge+')';
+      const outside=mask+'transparent '+edge+', black '+edge+')';
+      incoming.style.maskImage=grow?inside:outside;
+      outgoing.style.maskImage=grow?outside:inside;
+      this.animation=requestAnimationFrame(paint);
+    };
+    finish();
+    outgoing.hidden=false;
+    paint(start);
   }
   setProgress() {}
   getLemonOrigins() {
