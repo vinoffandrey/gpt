@@ -27,6 +27,7 @@ function group(s,i) {
     <article class="service screen snap" data-reveal id="service-${esc(s.id)}" data-tree-stage="${esc(s.stage)}" aria-labelledby="service-${esc(s.id)}-title">
       <details name="services" ${i===0?"open":""}>
         <summary id="service-${esc(s.id)}-title"><svg class="service-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="${symbols[i]}"/></svg><span>${esc(s.title)}</span></summary>
+        <p class="service-intro">${esc(s.tagline)}</p>
         <ul class="chips">${s.items.filter(item=>!item.more).map(chip).join('')}</ul>
       </details>
     </article>`;

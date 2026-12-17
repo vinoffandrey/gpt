@@ -19,6 +19,7 @@ function card(c, i) {
     <article class="case ${size}" data-services="${esc(c.services.join(' '))}">
       <a class="case__link" href="${esc(c.url)}" target="_blank" rel="noopener" draggable="false">
         <figure class="case__media">
+          <span class="case-art" aria-hidden="true" style="background-position:${c.art%3*50}% ${Math.floor(c.art/3)*50}%"></span>
           <span class="case-sector">${esc(c.sectors[0])}</span>
           <figcaption class="case__metric"><span class="case__value">${esc(c.metric.value)}</span><span class="case__label">${esc(c.metric.label)}</span></figcaption>
         </figure>
