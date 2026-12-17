@@ -6,6 +6,9 @@ export class Orchard {
     this.scene = document.createElement('div');
     this.scene.className = 'orchard';
     layer.append(this.scene);
+    const pot = document.createElement('div');
+    pot.className='fixed-pot';
+    this.scene.append(pot);
     this.layers = Array.from({length:6}, (_, i) => {
       const frame = document.createElement('div');
       frame.className = 'plant';
@@ -35,9 +38,7 @@ export class Orchard {
     this.scene.dataset.stage=this.id;
     this.scene.classList.toggle('ripe',index===4);
   }
-  setProgress(p) {
-    this.scene.style.setProperty('--travel',p.toFixed(3));
-  }
+  setProgress() {}
   getLemonOrigins() {
     const r=this.scene.getBoundingClientRect();
     return fruit.map(([x,y])=>({x:r.left+r.width*(x-200)/200,y:r.top+r.height*(y-176)/224,size:r.width*.098}));

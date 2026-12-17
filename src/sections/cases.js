@@ -12,13 +12,6 @@ const scrollBehavior = () => matchMedia('(prefers-reduced-motion: reduce)').matc
 
 const dirLabel = Object.fromEntries(directions.map((d) => [d.id, d.label]));
 
-function engraving(index) {
-  const lines=Array.from({length:22},(_,j)=>{
-    const angle=(index+1)*13+j*(index%3+2);
-    return '<ellipse cx="92" cy="92" rx="'+(30+j*2.7)+'" ry="'+(11+index*2+j*1.35)+'" transform="rotate('+angle+' 92 92)"/>';
-  });
-  return '<svg viewBox="0 0 184 184" aria-hidden="true">'+lines.join('')+'</svg>';
-}
 function card(c, i) {
   const size = i % 3 === 0 ? 'case--wide' : i % 3 === 1 ? 'case--tall' : 'case--base';
   const tags = c.services.map((s) => `<li>${esc(dirLabel[s] || s)}</li>`).join('');
@@ -26,12 +19,12 @@ function card(c, i) {
     <article class="case ${size}" data-reveal data-services="${esc(c.services.join(' '))}">
       <a class="case__link" href="${esc(c.url)}" target="_blank" rel="noopener" draggable="false">
         <figure class="case__media">
-          ${engraving(i)}
+          <span class="case-sector">${esc(c.sectors[0])}</span>
           <figcaption class="case__metric"><span class="case__value">${esc(c.metric.value)}</span><span class="case__label">${esc(c.metric.label)}</span></figcaption>
         </figure>
         <div class="case__body">
           <h3 class="case__title">${esc(c.title)}</h3>
-          <p class="case__niche">${esc(c.niche)}</p>
+          <p class="case__niche">${esc(c.sectors[1])}</p>
           <p class="case__summary">${esc(c.summary)}</p>
           <ul class="case__tags" aria-label="Направления">${tags}</ul>
           <span class="case__more">Читать кейс ${ARROW_SVG}<span class="visually-hidden"> (откроется в новой вкладке)</span></span>
@@ -55,21 +48,46 @@ export function initCases() {
   filterRoot.innerHTML = directions.map((d, i) => `
     <button class="filter__btn" type="button" data-filter="${d.id}" aria-pressed="${i === 0}">${esc(d.label)}</button>`).join('');
 
-  filterRoot.addEventListener('click', (e) => {
-    const btn = e.target.closest('[data-filter]');
-    if (!btn) return;
-    const f = btn.dataset.filter;
-    filterRoot.querySelectorAll('[data-filter]').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
-    let shown = 0;
-    track.querySelectorAll('.case').forEach((el) => {
-      const ok = f === 'all' || el.dataset.services.split(' ').includes(f);
-      el.hidden = !ok;
-      if (ok) shown += 1;
+  const sector = document.querySelector('.sector-picker select');
+  const links = document.querySelector('.sector-list');
+  const sectors = [...new Set([0,1].flatMap(i=>cases.map(c=>c.sectors[i])))];
+  for (const name of sectors) {
+    sector.add(new Option(name,name));
+    const link=document.createElement('a');
+    link.href='#cases';
+    link.textContent=name;
+    link.addEventListener('click',()=>{
+      sector.value=name;
+      apply('all');
     });
-    empty.hidden = shown > 0;
-    track.hidden = shown === 0;
-    track.scrollTo({ left: 0, behavior: scrollBehavior() });
+    links.append(link);
+  }
+  let direction='all';
+  function apply(next) {
+    direction=next;
+    filterRoot.querySelectorAll('[data-filter]').forEach(button=>{
+      button.setAttribute('aria-pressed',String(button.dataset.filter===direction));
+    });
+    let count=0;
+    track.querySelectorAll('.case').forEach((el,i)=>{
+      const show=(direction==='all'||cases[i].services.includes(direction)) &&
+        (!sector.value||cases[i].sectors.includes(sector.value));
+      el.hidden=!show;
+      if(show) count++;
+    });
+    empty.hidden=count>0;
+    track.hidden=!count;
+    track.scrollLeft=0;
     updateNav();
+  }
+  filterRoot.addEventListener('click',event=>{
+    const button=event.target.closest('[data-filter]');
+    if(button) apply(button.dataset.filter);
+  });
+  sector.addEventListener('change',()=>apply(direction));
+  empty.querySelector('button').addEventListener('click',()=>{
+    sector.value='';
+    apply('all');
   });
 
   /* ---------- кнопки и клавиатура ---------- */

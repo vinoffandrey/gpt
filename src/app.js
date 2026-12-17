@@ -28,6 +28,25 @@ function boot() {
   if (treeRoot) {
     const stage = new TreeStage(treeRoot);
     initStageController(stage);
+    const links=document.querySelector('.growth-links');
+    const preview=id=>{
+      if(stage.current==='sprout' && !stage.reduced && stage.renderer.show) {
+        stage.renderer.setStage(id);
+      }
+    };
+    for(const link of links.querySelectorAll('a')){
+      const section=document.querySelector(link.hash);
+      const show=()=>preview(section.dataset.treeStage);
+      link.addEventListener('pointerenter',show);
+      link.addEventListener('focus',show);
+      link.addEventListener('click',()=>{
+        section.querySelector('details').open=true;
+      });
+    }
+    links.addEventListener('pointerleave',()=>preview('sprout'));
+    links.addEventListener('focusout',event=>{
+      if(!links.contains(event.relatedTarget))preview('sprout');
+    });
     window.treeStage = stage; // для отладки из консоли: treeStage.setStage('blooming')
   }
 

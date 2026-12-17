@@ -62,9 +62,14 @@
         <section class="hero screen snap" data-tree-stage="sprout" aria-labelledby="hero-title">
           
           <h1 class="hero__title display" id="hero-title" data-reveal>
-            Сайты и реклама<br>для бизнеса
+            Разрабатываем сайты<br>и привлекаем клиентов
           </h1>
-          <p class="hero__lead" data-reveal>Приводим клиентов из поиска, рекламы и прямых обращений.</p>
+          <nav class="growth-links" aria-label="Направления работы" data-reveal>
+            <a href="#service-dev">Разработка сайтов</a>
+            <a href="#service-perf">Реклама</a>
+            <a href="#service-organic">SEO и карты</a>
+            <a href="#service-outreach">Поиск клиентов B2B</a>
+          </nav>
           <div class="hero__actions" data-reveal>
             <button class="btn btn--lemon" data-request>Обсудить проект</button>
             <a class="link-arrow" href="#cases">Смотреть кейсы
@@ -77,8 +82,8 @@
 
         <!-- 2. Философия -->
         <section class="philosophy screen snap" id="philosophy" data-tree-stage="watering" aria-labelledby="philosophy-title">
-          <h2 class="display" id="philosophy-title" data-reveal>С чего начинаем</h2>
-          <p data-reveal>Проверяем, где теряются заявки. Согласуем бюджет и план на три месяца.</p>
+          <h2 class="display" id="philosophy-title" data-reveal>Сферы, в которых мы работаем</h2>
+          <nav class="sector-list" aria-label="Кейсы по сферам" data-reveal></nav>
         </section>
 
         <!-- 3. Услуги: подсекции генерируются из src/data/services.js -->
@@ -119,7 +124,8 @@
       </div>
 
       <div class="cases__toolbar">
-        <div class="filter" role="group" aria-label="Фильтр кейсов по направлению" data-cases-filter></div>
+        <label class="sector-picker"><select aria-label="Фильтр кейсов по нише"><option value="">Все ниши</option></select></label>
+          <div class="filter" role="group" aria-label="Фильтр кейсов по направлению" data-cases-filter></div>
         <div class="cases__nav">
           <button class="round-btn" type="button" data-cases-prev aria-label="Предыдущие кейсы">
             <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 12H6M11 6l-6 6 6 6" /></svg>
@@ -131,7 +137,7 @@
       </div>
 
       <div class="cases__track" tabindex="0" role="region" aria-label="Лента кейсов, листается горизонтально" data-cases-track></div>
-      <p class="cases__empty" data-cases-empty hidden>В этом направлении кейсы готовим к публикации. Расскажем на созвоне.</p>
+      <p class="cases__empty" data-cases-empty hidden>По этим условиям кейсов нет. <button type="button" class="reset-cases">Сбросить фильтры</button></p>
 
       <div class="cases__foot">
         <a class="btn btn--lemon" href="https://ads.it-studio.ru/cases" target="_blank" rel="noopener">Все кейсы</a>
@@ -151,6 +157,11 @@
       <div class="blog__grid" data-blog-root></div>
     </section>
 
+    <section class="partners" data-reveal aria-labelledby="brand-title">
+      <h2 class="display" id="brand-title">Клиенты</h2>
+      <p>Макет блока. Логотипы для примера, не список клиентов IT Studio.</p>
+      <div class="brands"><img src="img/brands/1.svg" alt="Самолёт" loading="lazy"><img src="img/brands/2.svg" alt="Coca-Cola" loading="lazy"><img src="img/brands/5.png" alt="Level" loading="lazy"><img src="img/brands/8.svg" alt="Иннотех" loading="lazy"><img src="img/brands/7.png" alt="VK" loading="lazy"><img src="img/brands/sber.png" alt="Сбер" loading="lazy"><img src="img/brands/10.svg" alt="Яндекс" loading="lazy"><img src="img/brands/14.png" alt="GATE31" loading="lazy"></div>
+    </section>
     <!-- 7. FAQ -->
     <section class="faq" id="faq" aria-labelledby="faq-title">
       <div class="faq__aside" data-reveal>
