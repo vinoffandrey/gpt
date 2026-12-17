@@ -36,11 +36,6 @@ export class Orchard {
     this.scene.classList.toggle('ripe',index===4);
   }
   setProgress(p) {
-    if(this.section && matchMedia('(max-width:1023px)').matches) {
-      const bottom=this.section.getBoundingClientRect().bottom;
-      const clearance=Math.min(bottom-innerHeight*.84,innerHeight*1.08-bottom);
-      this.scene.style.opacity=String(Math.max(0,Math.min(1,clearance/(innerHeight*.075))));
-    } else this.scene.style.opacity='';
     this.scene.style.setProperty('--travel',p.toFixed(3));
   }
   getLemonOrigins() {

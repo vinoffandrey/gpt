@@ -8,7 +8,7 @@ export const services = [
     id: 'dev',
     stage: 'growing',
     num: '01',
-    title: 'Разработка',
+    title: 'Разработка сайтов',
     tagline: 'Проектируем путь от посадочной страницы до заявки, подключаем аналитику и CRM.',
     items: [
       { label: 'Лендинги под разные аудитории', slug: 'ai-landings' },
@@ -23,7 +23,7 @@ export const services = [
     id: 'perf',
     stage: 'branching',
     num: '02',
-    title: 'Перфоманс',
+    title: 'Реклама',
     tagline: 'Настраиваем рекламные кампании и отслеживаем стоимость заявки по каждому каналу.',
     items: [
       { label: 'Таргет ВК', slug: 'vk-ads' },
@@ -37,7 +37,7 @@ export const services = [
     id: 'organic',
     stage: 'blooming',
     num: '03',
-    title: 'Органический трафик',
+    title: 'Поисковое продвижение',
     tagline: 'Чтобы вас находили в поиске, на картах и в ответах нейросетей.',
     items: [
       { label: 'SEO', slug: 'seo' },
@@ -51,7 +51,7 @@ export const services = [
     id: 'outreach',
     stage: 'fruiting',
     num: '04',
-    title: 'Аутрич',
+    title: 'Поиск клиентов для B2B',
     tagline: 'Находим компании по профилю ваших клиентов и готовим персональные письма для первого контакта.',
     items: [
       { label: 'Email-аутрич', slug: 'email-outreach' },

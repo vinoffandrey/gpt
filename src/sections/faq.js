@@ -12,7 +12,7 @@ export function renderFaq(root = document.querySelector('[data-faq-root]')) {
     <div class="acc-item" data-reveal>
       <h3 class="acc-item__head">
         <button class="acc-item__btn" type="button" id="faq-btn-${i}" aria-expanded="false" aria-controls="faq-panel-${i}">
-          <span class="acc-item__num">${String(i + 1).padStart(2, '0')}</span>
+          
           <span class="acc-item__q">${esc(item.q)}</span>
           <span class="acc-item__icon" aria-hidden="true"></span>
         </button>

@@ -19,14 +19,10 @@ function chip(item) {
 function group(s) {
   return `
     <article class="service screen snap" id="service-${esc(s.id)}" data-tree-stage="${esc(s.stage)}" aria-labelledby="service-${esc(s.id)}-title">
-      <div class="service__meta" data-reveal>
-        <span class="service__num">${esc(s.num)}</span>
-        <span class="service__rule" aria-hidden="true"></span>
-
-      </div>
-      <h3 class="service__title display" id="service-${esc(s.id)}-title" data-reveal>${esc(s.title)}</h3>
-      <p class="service__tagline" data-reveal>${esc(s.tagline)}</p>
-      <ul class="chips" data-reveal>${s.items.map(chip).join('')}</ul>
+      <details name="services">
+        <summary id="service-${esc(s.id)}-title">${esc(s.title)}</summary>
+        <ul class="chips">${s.items.filter(item=>!item.more).map(chip).join('')}</ul>
+      </details>
     </article>`;
 }
 

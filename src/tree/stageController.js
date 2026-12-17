@@ -26,7 +26,7 @@ export function initStageController(stage, { sections = document.querySelectorAl
   };
 
   // Лимоны срываются, когда «земля» блока кейсов ([data-lemon-ground]) поднялась
-  // до нижних 12% экрана: так видно и дерево, и место приземления.
+  // до зоны чтения: так видно и дерево, и место приземления.
   // Если пролистали слишком быстро (земля уже над экраном) — лимоны просто лежат в лунках.
   const dropSection = list.find((s) => s.dataset.treeStage === 'drop');
   const ground = document.querySelector('[data-lemon-ground]');
@@ -35,7 +35,7 @@ export function initStageController(stage, { sections = document.querySelectorAl
     if (dropDone || !dropSection || !ground) return;
     const g = ground.getBoundingClientRect();
     if (g.bottom < 0) { dropDone = true; stage.landLemons(); return; }
-    if (g.top < window.innerHeight * 0.88) {
+    if (dropSection.getBoundingClientRect().top < window.innerHeight * 0.42) {
       dropDone = true;
       stage.setStage('drop');
       stage.dropLemons();
@@ -61,6 +61,11 @@ export function initStageController(stage, { sections = document.querySelectorAl
     queueProgress();
   };
   observe();
+  for (const section of list) {
+    section.querySelector('details')?.addEventListener('toggle', e => {
+      if(e.target.open) activate(section);
+    });
+  }
 
   // Прогресс 0..1: сколько активной секции прошло через середину экрана
   function updateProgress() {
